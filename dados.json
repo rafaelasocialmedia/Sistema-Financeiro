@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-03T13:11:29.931Z",
+  "savedAt": "2026-12-03T13:52:12.693Z",
   "data": {
     "fp_cats": [
       {
@@ -4622,7 +4622,7 @@
     "fp_terreno": {
       "installment": 1216.57,
       "total": 180,
-      "paid": 68,
+      "paid": 80,
       "readjustMonth": 9,
       "notes": "190,0",
       "readjustHistory": [
@@ -7654,26 +7654,6 @@
         ]
       },
       {
-        "id": 1779321710343,
-        "name": "Academia(kelvin)",
-        "emoji": "🔄",
-        "type": "expense",
-        "value": 139.8,
-        "day": 10,
-        "cat": "Saúde",
-        "subcat": "",
-        "card": "nubank",
-        "confirmedMonths": [
-          "2026-06",
-          "2026-07",
-          "2026-08",
-          "2026-09",
-          "2026-10",
-          "2026-11",
-          "2026-12"
-        ]
-      },
-      {
         "id": 1779322047640,
         "name": "Internet",
         "emoji": "🔄",
@@ -7695,7 +7675,7 @@
         "name": "Luz",
         "emoji": "🔄",
         "type": "expense",
-        "value": 295,
+        "value": 275.43,
         "day": 15,
         "cat": "Contas",
         "subcat": "Luz",
@@ -7704,7 +7684,9 @@
           "2026-09",
           "2026-08"
         ],
-        "pixAccount": ""
+        "pixAccount": "",
+        "auto": false,
+        "variableValue": true
       },
       {
         "id": 1779322500367,
@@ -7806,24 +7788,6 @@
         "confirmedMonths": [
           "2026-08",
           "2026-09",
-          "2026-12"
-        ]
-      },
-      {
-        "id": 1787270225334,
-        "name": "Academia rafa",
-        "emoji": "❤",
-        "type": "expense",
-        "value": 139.8,
-        "day": 10,
-        "cat": "Saúde",
-        "subcat": "",
-        "card": "inter",
-        "pixAccount": "",
-        "confirmedMonths": [
-          "2026-08",
-          "2026-09",
-          "2026-10",
           "2026-12"
         ]
       },
