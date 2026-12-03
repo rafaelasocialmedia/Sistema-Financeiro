@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-03T12:58:17.147Z",
+  "savedAt": "2026-12-03T13:11:13.606Z",
   "data": {
     "fp_cats": [
       {
@@ -7654,23 +7654,6 @@
         ]
       },
       {
-        "id": 1779314562920,
-        "name": "FInance(Unity)",
-        "emoji": "💚",
-        "type": "income",
-        "value": 5234.89,
-        "day": 10,
-        "cat": "Salário",
-        "subcat": "Finance",
-        "card": "dinheiro",
-        "confirmedMonths": [
-          "2026-06",
-          "2026-07",
-          "2026-08",
-          "2026-11"
-        ]
-      },
-      {
         "id": 1779321710343,
         "name": "Academia(kelvin)",
         "emoji": "🔄",
@@ -7739,24 +7722,6 @@
           "2026-11",
           "2026-12"
         ]
-      },
-      {
-        "id": 1779322531233,
-        "name": "InsightZ",
-        "emoji": "💚",
-        "type": "income",
-        "value": 100,
-        "day": 10,
-        "cat": "Freelance",
-        "subcat": "",
-        "card": "dinheiro",
-        "confirmedMonths": [
-          "2026-06",
-          "2026-07",
-          "2026-08"
-        ],
-        "auto": false,
-        "variableValue": false
       },
       {
         "id": 1780338303392,
