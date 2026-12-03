@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-11-16T21:42:57.146Z",
+  "savedAt": "2026-12-03T12:58:15.051Z",
   "data": {
     "fp_cats": [
       {
@@ -320,6 +320,10 @@
           {
             "id": "id_1789844150523_5vl9t",
             "name": "Bebidas"
+          },
+          {
+            "id": "id_1795286362023_j5adw",
+            "name": "Doação"
           }
         ]
       },
@@ -1011,6 +1015,41 @@
         "card": "bb",
         "purchaseId": 1794567572617,
         "realDate": "2026-11-08"
+      },
+      {
+        "id": 1796302671001,
+        "type": "income",
+        "amount": 5580,
+        "cat": "Salário",
+        "subcat": "",
+        "desc": "💵 Salário Dólar",
+        "date": "2026-12-05",
+        "payment": "dinheiro",
+        "source": "dollar",
+        "dollarEntryId": 1796302671000
+      },
+      {
+        "id": 1796302634417,
+        "type": "expense",
+        "amount": 1216.57,
+        "cat": "Terreno",
+        "subcat": "Parcela",
+        "desc": "Parcela terreno 68/180",
+        "date": "2026-12-03",
+        "source": "terreno",
+        "terrenoPaidRef": true,
+        "terrenoPaidMonth": "2026-12"
+      },
+      {
+        "id": 1795286385682,
+        "type": "expense",
+        "amount": 42.2,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "N.B. Dal Santos & Cia Ltda",
+        "date": "2026-11-21",
+        "payment": "pix",
+        "paymentAccount": "nubank"
       },
       {
         "id": 1786474449950,
@@ -4566,12 +4605,24 @@
         "rate": 5.449,
         "diff": 3.469000000000051,
         "notes": ""
+      },
+      {
+        "id": 1796302671000,
+        "month": "2026-12",
+        "usd": 1000,
+        "ptax": 5.58,
+        "brl": 5580,
+        "gross": 5580,
+        "estimated": 5534.802,
+        "rate": 5.58,
+        "diff": 45.19800000000032,
+        "notes": ""
       }
     ],
     "fp_terreno": {
       "installment": 1216.57,
       "total": 180,
-      "paid": 67,
+      "paid": 68,
       "readjustMonth": 9,
       "notes": "190,0",
       "readjustHistory": [
@@ -4583,7 +4634,8 @@
       ],
       "paidMonths": [
         "2026-09",
-        "2026-11"
+        "2026-11",
+        "2026-12"
       ]
     },
     "fp_ter_ant": {
