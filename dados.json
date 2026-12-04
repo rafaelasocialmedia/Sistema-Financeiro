@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-04T17:58:26.025Z",
+  "savedAt": "2026-12-04T18:05:35.582Z",
   "data": {
     "fp_cats": [
       {
@@ -1000,6 +1000,97 @@
         "card": "inter",
         "purchaseId": 1794865367411,
         "realDate": "2026-11-16"
+      },
+      {
+        "id": 1796407221488,
+        "type": "expense",
+        "amount": 966.84,
+        "cat": "Educação",
+        "subcat": "Ingles",
+        "desc": "966,84 (🏦 Inter)",
+        "date": "2026-12-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1796407221487,
+        "realDate": "2026-11-07"
+      },
+      {
+        "id": 1796407279941,
+        "type": "expense",
+        "amount": 117.5,
+        "cat": "Lazer",
+        "subcat": "Lanches",
+        "desc": "Lanche (🏦 Inter)",
+        "date": "2026-12-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1796407279940,
+        "realDate": "2026-11-07"
+      },
+      {
+        "id": 1796407296718,
+        "type": "expense",
+        "amount": 32.85,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "dalcenter (🏦 Inter)",
+        "date": "2026-12-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1796407296717,
+        "realDate": "2026-11-07"
+      },
+      {
+        "id": 1796407315203,
+        "type": "expense",
+        "amount": 72.5,
+        "cat": "Ateliê",
+        "subcat": "",
+        "desc": "Renda (🏦 Inter)",
+        "date": "2026-12-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1796407315202,
+        "realDate": "2026-11-07"
+      },
+      {
+        "id": 1796407335557,
+        "type": "expense",
+        "amount": 19.5,
+        "cat": "Espiritualidade",
+        "subcat": "Artigos religiosos",
+        "desc": "ubirajara (🏦 Inter)",
+        "date": "2026-12-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1796407335556,
+        "realDate": "2026-11-07"
+      },
+      {
+        "id": 1796407354438,
+        "type": "expense",
+        "amount": 28.5,
+        "cat": "Ateliê",
+        "subcat": "",
+        "desc": "Tecidos (🏦 Inter)",
+        "date": "2026-12-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1796407354437,
+        "realDate": "2026-11-07"
+      },
+      {
+        "id": 1796407429503,
+        "type": "expense",
+        "amount": 304.12,
+        "cat": "Transporte",
+        "subcat": "",
+        "desc": "99 (🏦 Inter)",
+        "date": "2026-12-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1796407429502,
+        "realDate": "2026-11-07"
       },
       {
         "id": 1793735084878,
@@ -5200,6 +5291,83 @@
         "total": 56.56999999999999,
         "parcelas": 1,
         "installmentVal": 56.56999999999999
+      },
+      {
+        "id": 1796407221487,
+        "card": "inter",
+        "date": "2026-11-07",
+        "desc": "966,84",
+        "cat": "Educação",
+        "subcat": "Ingles",
+        "total": 966.84,
+        "parcelas": 1,
+        "installmentVal": 966.84
+      },
+      {
+        "id": 1796407279940,
+        "card": "inter",
+        "date": "2026-11-07",
+        "desc": "Lanche",
+        "cat": "Lazer",
+        "subcat": "Lanches",
+        "total": 117.5,
+        "parcelas": 1,
+        "installmentVal": 117.5
+      },
+      {
+        "id": 1796407296717,
+        "card": "inter",
+        "date": "2026-11-07",
+        "desc": "dalcenter",
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "total": 32.85,
+        "parcelas": 1,
+        "installmentVal": 32.85
+      },
+      {
+        "id": 1796407315202,
+        "card": "inter",
+        "date": "2026-11-07",
+        "desc": "Renda",
+        "cat": "Ateliê",
+        "subcat": "",
+        "total": 72.5,
+        "parcelas": 1,
+        "installmentVal": 72.5
+      },
+      {
+        "id": 1796407335556,
+        "card": "inter",
+        "date": "2026-11-07",
+        "desc": "ubirajara",
+        "cat": "Espiritualidade",
+        "subcat": "Artigos religiosos",
+        "total": 19.5,
+        "parcelas": 1,
+        "installmentVal": 19.5
+      },
+      {
+        "id": 1796407354437,
+        "card": "inter",
+        "date": "2026-11-07",
+        "desc": "Tecidos",
+        "cat": "Ateliê",
+        "subcat": "",
+        "total": 28.5,
+        "parcelas": 1,
+        "installmentVal": 28.5
+      },
+      {
+        "id": 1796407429502,
+        "card": "inter",
+        "date": "2026-11-07",
+        "desc": "99",
+        "cat": "Transporte",
+        "subcat": "",
+        "total": 304.12,
+        "parcelas": 1,
+        "installmentVal": 304.12
       },
       {
         "id": 1794567472967,
