@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-04T17:43:20.817Z",
+  "savedAt": "2026-12-04T17:49:59.492Z",
   "data": {
     "fp_cats": [
       {
@@ -7615,14 +7615,6 @@
         "monthly": 500
       },
       {
-        "id": "ib3",
-        "name": "Antecipação Terreno",
-        "emoji": "💰",
-        "color": "gold",
-        "goal": 5000,
-        "notes": "CDB Nubank liquidez diária — 100% CDI (~13,15% a.a.)"
-      },
-      {
         "id": "ib_id_1780860540856_9culq",
         "name": "Conta anual",
         "emoji": "💸",
@@ -7651,9 +7643,28 @@
         "monthly": 750,
         "notes": "",
         "rate": 0
+      },
+      {
+        "id": "ib3",
+        "name": "Antecipação Terreno",
+        "emoji": "💰",
+        "color": "gold",
+        "goal": 5000,
+        "notes": "CDB Nubank liquidez diária — 100% CDI (~13,15% a.a.)"
       }
     ],
     "fp_invest_aportes": [
+      {
+        "id": 1796406292324,
+        "boxId": "ib_id_1780860540856_9culq",
+        "val": 580.64,
+        "date": "2026-12-03",
+        "rate": 13.65,
+        "institution": "caixinha nubank",
+        "origin": "salario_marido",
+        "notes": "",
+        "tipo": "real"
+      },
       {
         "id": 1794567814850,
         "boxId": "ib_id_1783089690987_x68ue",
@@ -7671,28 +7682,6 @@
         "val": 549,
         "date": "2026-11-03",
         "rate": 14,
-        "institution": "",
-        "origin": "salario_marido",
-        "notes": "",
-        "tipo": "real"
-      },
-      {
-        "id": 1793734749842,
-        "boxId": "ib3",
-        "val": 5142.24,
-        "date": "2026-09-30",
-        "rate": 0,
-        "institution": "",
-        "origin": "salario_marido",
-        "notes": "",
-        "tipo": "resgate"
-      },
-      {
-        "id": 1793734797922,
-        "boxId": "ib3",
-        "val": 3500,
-        "date": "2026-09-30",
-        "rate": 15.7,
         "institution": "",
         "origin": "salario_marido",
         "notes": "",
@@ -7719,17 +7708,6 @@
         "origin": "salario_marido",
         "notes": "",
         "tipo": "real"
-      },
-      {
-        "id": 1789068761719,
-        "boxId": "ib3",
-        "val": 21.58,
-        "date": "2026-09-10",
-        "rate": 0,
-        "institution": "",
-        "origin": "salario_dela",
-        "notes": "",
-        "tipo": "rendimento"
       },
       {
         "id": 1786751642290,
@@ -7787,17 +7765,6 @@
         "tipo": "rendimento"
       },
       {
-        "id": 1785346045867,
-        "boxId": "ib3",
-        "val": 60.64,
-        "date": "2026-07-29",
-        "rate": 0,
-        "institution": "",
-        "origin": "salario_dela",
-        "notes": "",
-        "tipo": "rendimento"
-      },
-      {
         "id": 1785346102396,
         "boxId": "ib_id_1783089690987_x68ue",
         "val": 106.7,
@@ -7815,17 +7782,6 @@
         "date": "2026-07-29",
         "rate": 0,
         "institution": "",
-        "origin": "salario_dela",
-        "notes": "",
-        "tipo": "rendimento"
-      },
-      {
-        "id": 1784283703142,
-        "boxId": "ib3",
-        "val": 32.77,
-        "date": "2026-07-17",
-        "rate": 0,
-        "institution": "CDB 115%",
         "origin": "salario_dela",
         "notes": "",
         "tipo": "rendimento"
@@ -7853,17 +7809,6 @@
         "tipo": "rendimento"
       },
       {
-        "id": 1784043406223,
-        "boxId": "ib3",
-        "val": 27.29,
-        "date": "2026-07-14",
-        "rate": 0,
-        "institution": "",
-        "origin": "extra_marido",
-        "notes": "",
-        "tipo": "rendimento"
-      },
-      {
         "id": 1784043458673,
         "boxId": "ib2",
         "val": 17.08,
@@ -7884,17 +7829,6 @@
         "origin": "extra_marido",
         "notes": "",
         "tipo": "rendimento"
-      },
-      {
-        "id": 1784205561220,
-        "boxId": "ib3",
-        "val": 543.83,
-        "date": "2026-07-14",
-        "rate": 16.96,
-        "institution": "Caixinha turbo",
-        "origin": "extra_marido",
-        "notes": "Cheguei no limite do aporte da caxinha,",
-        "tipo": "real"
       },
       {
         "id": 1783509167546,
@@ -7957,26 +7891,6 @@
         "date": "2026-06-08",
         "rate": 0,
         "institution": "",
-        "origin": "extra_marido",
-        "notes": ""
-      },
-      {
-        "id": 1780860390904,
-        "boxId": "ib3",
-        "val": 4000,
-        "date": "2026-06-07",
-        "rate": 16.96,
-        "institution": "Nubank",
-        "origin": "extra_marido",
-        "notes": ""
-      },
-      {
-        "id": 1780860493283,
-        "boxId": "ib3",
-        "val": 461.81,
-        "date": "2026-06-07",
-        "rate": 16.96,
-        "institution": "Nubank",
         "origin": "extra_marido",
         "notes": ""
       },
