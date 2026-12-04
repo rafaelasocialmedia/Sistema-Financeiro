@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-04T17:49:59.492Z",
+  "savedAt": "2026-12-04T17:58:26.025Z",
   "data": {
     "fp_cats": [
       {
@@ -7605,16 +7605,6 @@
         "rate": 0
       },
       {
-        "id": "ib2",
-        "name": "Meta da Casa",
-        "emoji": "🏠",
-        "color": "accent",
-        "goal": 50000,
-        "notes": "Prefixado 13,86% a.a. — vencimento Jan/2029",
-        "rate": 0,
-        "monthly": 500
-      },
-      {
         "id": "ib_id_1780860540856_9culq",
         "name": "Conta anual",
         "emoji": "💸",
@@ -7651,6 +7641,15 @@
         "color": "gold",
         "goal": 5000,
         "notes": "CDB Nubank liquidez diária — 100% CDI (~13,15% a.a.)"
+      },
+      {
+        "id": "ib_id_1796406770635_zo6s8",
+        "name": "Entrada da casa",
+        "emoji": "💵",
+        "color": "accent",
+        "goal": 250,
+        "monthly": 0,
+        "notes": ""
       }
     ],
     "fp_invest_aportes": [
@@ -7754,17 +7753,6 @@
         "tipo": "real"
       },
       {
-        "id": 1785345988233,
-        "boxId": "ib2",
-        "val": 39.88,
-        "date": "2026-07-29",
-        "rate": 0,
-        "institution": "",
-        "origin": "salario_dela",
-        "notes": "",
-        "tipo": "rendimento"
-      },
-      {
         "id": 1785346102396,
         "boxId": "ib_id_1783089690987_x68ue",
         "val": 106.7,
@@ -7787,17 +7775,6 @@
         "tipo": "rendimento"
       },
       {
-        "id": 1784283768437,
-        "boxId": "ib2",
-        "val": 22.21,
-        "date": "2026-07-17",
-        "rate": 0,
-        "institution": "100% CDI",
-        "origin": "salario_dela",
-        "notes": "",
-        "tipo": "rendimento"
-      },
-      {
         "id": 1784283822836,
         "boxId": "ib_id_1783089690987_x68ue",
         "val": 3.87,
@@ -7805,17 +7782,6 @@
         "rate": 0,
         "institution": "100%",
         "origin": "salario_dela",
-        "notes": "",
-        "tipo": "rendimento"
-      },
-      {
-        "id": 1784043458673,
-        "boxId": "ib2",
-        "val": 17.08,
-        "date": "2026-07-14",
-        "rate": 0,
-        "institution": "",
-        "origin": "extra_marido",
         "notes": "",
         "tipo": "rendimento"
       },
@@ -7842,28 +7808,6 @@
         "tipo": "real"
       },
       {
-        "id": 1783510723645,
-        "boxId": "ib2",
-        "val": 1067.08,
-        "date": "2026-07-08",
-        "rate": 0,
-        "institution": "caixinha",
-        "origin": "salario_dela",
-        "notes": "",
-        "tipo": "resgate"
-      },
-      {
-        "id": 1783510809280,
-        "boxId": "ib2",
-        "val": 1067.08,
-        "date": "2026-07-08",
-        "rate": 15.49,
-        "institution": "Caixinha",
-        "origin": "outro",
-        "notes": "Reaporte",
-        "tipo": "real"
-      },
-      {
         "id": 1783510927390,
         "boxId": "ib_id_1783089690987_x68ue",
         "val": 2.45,
@@ -7882,26 +7826,6 @@
         "rate": 14.75,
         "institution": "Caixinha nubank",
         "origin": "salario_marido",
-        "notes": ""
-      },
-      {
-        "id": 1780951288571,
-        "boxId": "ib2",
-        "val": 1075.97,
-        "date": "2026-06-08",
-        "rate": 0,
-        "institution": "",
-        "origin": "extra_marido",
-        "notes": ""
-      },
-      {
-        "id": 1780951184629,
-        "boxId": "ib2",
-        "val": 2000,
-        "date": "2026-06-07",
-        "rate": 15.41,
-        "institution": "CDB Nubank",
-        "origin": "extra_marido",
         "notes": ""
       }
     ],
