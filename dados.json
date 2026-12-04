@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-04T17:20:30.702Z",
+  "savedAt": "2026-12-04T17:43:20.817Z",
   "data": {
     "fp_cats": [
       {
@@ -120,6 +120,10 @@
           {
             "id": "id_1783360981475_3xt8w",
             "name": "Itens para a casa"
+          },
+          {
+            "id": "id_1796405030939_l4bnn",
+            "name": "Itens para bolo"
           }
         ]
       },
@@ -211,6 +215,14 @@
           {
             "id": "id_1785936814752_ezltp",
             "name": "Remedio"
+          },
+          {
+            "id": "id_1796405264708_p6vbk",
+            "name": "academia"
+          },
+          {
+            "id": "id_1796406028029_486gg",
+            "name": "Cama"
           }
         ]
       },
@@ -374,6 +386,10 @@
           {
             "id": "id_1780858811869_vl6yf",
             "name": "Alimentação"
+          },
+          {
+            "id": "id_1796405813485_h4o33",
+            "name": "itens"
           }
         ]
       },
@@ -402,6 +418,14 @@
         "id": "id_1783090821470_cc0or",
         "name": "Investimento",
         "emoji": "🏷️",
+        "type": "expense",
+        "isDefault": false,
+        "subcategories": []
+      },
+      {
+        "id": "id_1796405965908_xe5mt",
+        "name": "Fatura de banco",
+        "emoji": "🏦",
         "type": "expense",
         "isDefault": false,
         "subcategories": []
@@ -655,17 +679,108 @@
         "realDate": "2027-01-10"
       },
       {
-        "id": 1793735148762,
+        "id": 1796404911466,
         "type": "expense",
-        "amount": 80,
-        "cat": "PET",
-        "subcat": "Areia",
-        "desc": "Areia e brinquedo (🟡 Banco do Brasil)",
+        "amount": 118.36,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "Dalcenter (🟡 Banco do Brasil)",
         "date": "2027-01-06",
         "source": "cartao",
         "card": "bb",
-        "purchaseId": 1793735148761,
-        "realDate": "2026-10-31"
+        "purchaseId": 1796404911465,
+        "realDate": "2026-11-30"
+      },
+      {
+        "id": 1796404970158,
+        "type": "expense",
+        "amount": 72,
+        "cat": "Moradia",
+        "subcat": "Itens para a casa",
+        "desc": "Forma de vidro (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796404970157,
+        "realDate": "2026-11-27"
+      },
+      {
+        "id": 1796404988962,
+        "type": "expense",
+        "amount": 36.21,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "Casa do queijo (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796404988961,
+        "realDate": "2026-11-27"
+      },
+      {
+        "id": 1796405003919,
+        "type": "expense",
+        "amount": 66.42,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "Dalcenter (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405003918,
+        "realDate": "2026-11-27"
+      },
+      {
+        "id": 1796405048391,
+        "type": "expense",
+        "amount": 31.98,
+        "cat": "Moradia",
+        "subcat": "Itens para bolo",
+        "desc": "Produto para Festas (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405048390,
+        "realDate": "2026-11-27"
+      },
+      {
+        "id": 1796405077501,
+        "type": "expense",
+        "amount": 69.98,
+        "cat": "Moradia",
+        "subcat": "Itens para a casa",
+        "desc": "vidros (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405077500,
+        "realDate": "2026-11-27"
+      },
+      {
+        "id": 1796405099981,
+        "type": "expense",
+        "amount": 192.98,
+        "cat": "Alimentação",
+        "subcat": "Carne",
+        "desc": "Carne (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405099980,
+        "realDate": "2026-11-27"
+      },
+      {
+        "id": 1796405130948,
+        "type": "expense",
+        "amount": 94.38,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "Compras de alimento (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405130947,
+        "realDate": "2026-11-27"
       },
       {
         "id": 1786474449951,
@@ -1017,6 +1132,58 @@
         "realDate": "2026-11-08"
       },
       {
+        "id": 1796405205038,
+        "type": "expense",
+        "amount": 106.5,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "Dalcenter (🟡 Banco do Brasil)",
+        "date": "2026-12-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405205037,
+        "realDate": "2026-11-26"
+      },
+      {
+        "id": 1796405242834,
+        "type": "expense",
+        "amount": 40.56,
+        "cat": "Lazer",
+        "subcat": "",
+        "desc": "Outros (🟡 Banco do Brasil)",
+        "date": "2026-12-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405242833,
+        "realDate": "2026-11-26"
+      },
+      {
+        "id": 1796405284992,
+        "type": "expense",
+        "amount": 242.68,
+        "cat": "Saúde",
+        "subcat": "academia",
+        "desc": "Rescisão de contrato(rafa) (🟡 Banco do Brasil)",
+        "date": "2026-12-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405284991,
+        "realDate": "2026-11-26"
+      },
+      {
+        "id": 1796405300372,
+        "type": "expense",
+        "amount": 100.68,
+        "cat": "Saúde",
+        "subcat": "academia",
+        "desc": "recisao de contrato(kelvin) (🟡 Banco do Brasil)",
+        "date": "2026-12-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405300371,
+        "realDate": "2026-11-26"
+      },
+      {
         "id": 1796302671001,
         "type": "income",
         "amount": 5580,
@@ -1027,6 +1194,94 @@
         "payment": "dinheiro",
         "source": "dollar",
         "dollarEntryId": 1796302671000
+      },
+      {
+        "id": 1796405825849,
+        "type": "expense",
+        "amount": 217.5,
+        "cat": "PET",
+        "subcat": "itens",
+        "desc": "",
+        "date": "2026-12-04",
+        "payment": "pix",
+        "paymentAccount": "nubank"
+      },
+      {
+        "id": 1796405857100,
+        "type": "expense",
+        "amount": 175.19,
+        "cat": "Empresa",
+        "subcat": "MEI Kelvin",
+        "desc": "Mei",
+        "date": "2026-12-04",
+        "payment": "pix",
+        "paymentAccount": "nubank"
+      },
+      {
+        "id": 1796405866325,
+        "type": "expense",
+        "amount": 175.79,
+        "cat": "Empresa",
+        "subcat": "MEI Rafa",
+        "desc": "Mei",
+        "date": "2026-12-04",
+        "payment": "pix",
+        "paymentAccount": "nubank"
+      },
+      {
+        "id": 1796405888493,
+        "type": "expense",
+        "amount": 10.89,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "Dalcenter",
+        "date": "2026-12-04",
+        "payment": "pix",
+        "paymentAccount": "nubank"
+      },
+      {
+        "id": 1796405897646,
+        "type": "expense",
+        "amount": 22.78,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "Dalcenter",
+        "date": "2026-12-04",
+        "payment": "pix",
+        "paymentAccount": "nubank"
+      },
+      {
+        "id": 1796405920241,
+        "type": "expense",
+        "amount": 16,
+        "cat": "Espiritualidade",
+        "subcat": "Ajuda",
+        "desc": "",
+        "date": "2026-12-04",
+        "payment": "pix",
+        "paymentAccount": "nubank"
+      },
+      {
+        "id": 1796405992440,
+        "type": "expense",
+        "amount": 510,
+        "cat": "Fatura de banco",
+        "subcat": "",
+        "desc": "BB",
+        "date": "2026-12-04",
+        "payment": "pix",
+        "paymentAccount": "nubank"
+      },
+      {
+        "id": 1796406047730,
+        "type": "expense",
+        "amount": 60,
+        "cat": "Saúde",
+        "subcat": "Cama",
+        "desc": "Cama unica pacela fora do cartao",
+        "date": "2026-12-04",
+        "payment": "dinheiro",
+        "paymentAccount": ""
       },
       {
         "id": 1796302634417,
@@ -4676,6 +4931,17 @@
         "subId": 1788433228417
       },
       {
+        "id": 1796404911465,
+        "card": "bb",
+        "date": "2026-11-30",
+        "desc": "Dalcenter",
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "total": 118.36,
+        "parcelas": 1,
+        "installmentVal": 118.36
+      },
+      {
         "id": 1794567626941,
         "card": "nubank",
         "date": "2026-11-27",
@@ -4686,6 +4952,127 @@
         "parcelas": 1,
         "installmentVal": 49.99,
         "subId": 1780338303392
+      },
+      {
+        "id": 1796404970157,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "Forma de vidro",
+        "cat": "Moradia",
+        "subcat": "Itens para a casa",
+        "total": 72,
+        "parcelas": 1,
+        "installmentVal": 72
+      },
+      {
+        "id": 1796404988961,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "Casa do queijo",
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "total": 36.21,
+        "parcelas": 1,
+        "installmentVal": 36.21
+      },
+      {
+        "id": 1796405003918,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "Dalcenter",
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "total": 66.42,
+        "parcelas": 1,
+        "installmentVal": 66.42
+      },
+      {
+        "id": 1796405048390,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "Produto para Festas",
+        "cat": "Moradia",
+        "subcat": "Itens para bolo",
+        "total": 31.98,
+        "parcelas": 1,
+        "installmentVal": 31.98
+      },
+      {
+        "id": 1796405077500,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "vidros",
+        "cat": "Moradia",
+        "subcat": "Itens para a casa",
+        "total": 69.98,
+        "parcelas": 1,
+        "installmentVal": 69.98
+      },
+      {
+        "id": 1796405099980,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "Carne",
+        "cat": "Alimentação",
+        "subcat": "Carne",
+        "total": 192.98,
+        "parcelas": 1,
+        "installmentVal": 192.98
+      },
+      {
+        "id": 1796405130947,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "Compras de alimento",
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "total": 94.38,
+        "parcelas": 1,
+        "installmentVal": 94.38
+      },
+      {
+        "id": 1796405205037,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "Dalcenter",
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "total": 106.5,
+        "parcelas": 1,
+        "installmentVal": 106.5
+      },
+      {
+        "id": 1796405242833,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "Outros",
+        "cat": "Lazer",
+        "subcat": "",
+        "total": 40.56,
+        "parcelas": 1,
+        "installmentVal": 40.56
+      },
+      {
+        "id": 1796405284991,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "Rescisão de contrato(rafa)",
+        "cat": "Saúde",
+        "subcat": "academia",
+        "total": 242.68,
+        "parcelas": 1,
+        "installmentVal": 242.68
+      },
+      {
+        "id": 1796405300371,
+        "card": "bb",
+        "date": "2026-11-27",
+        "desc": "recisao de contrato(kelvin)",
+        "cat": "Saúde",
+        "subcat": "academia",
+        "total": 100.68,
+        "parcelas": 1,
+        "installmentVal": 100.68
       },
       {
         "id": 1794567625429,
@@ -4875,17 +5262,6 @@
         "card": "bb",
         "date": "2026-11-01",
         "desc": "Areia",
-        "cat": "PET",
-        "subcat": "Areia",
-        "total": 80,
-        "parcelas": 1,
-        "installmentVal": 80
-      },
-      {
-        "id": 1793735148761,
-        "card": "bb",
-        "date": "2026-10-31",
-        "desc": "Areia e brinquedo",
         "cat": "PET",
         "subcat": "Areia",
         "total": 80,
@@ -7668,7 +8044,10 @@
           "2026-08",
           "2026-09",
           "2026-12"
-        ]
+        ],
+        "auto": true,
+        "variableValue": false,
+        "pixAccount": "inter"
       },
       {
         "id": 1779322392668,
@@ -7703,7 +8082,10 @@
           "2026-09",
           "2026-11",
           "2026-12"
-        ]
+        ],
+        "auto": true,
+        "variableValue": false,
+        "pixAccount": ""
       },
       {
         "id": 1780338303392,
