@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-04T18:05:35.582Z",
+  "savedAt": "2026-12-07T14:56:35.676Z",
   "data": {
     "fp_cats": [
       {
@@ -783,6 +783,71 @@
         "realDate": "2026-11-27"
       },
       {
+        "id": 1796405205038,
+        "type": "expense",
+        "amount": 106.5,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "Dalcenter (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405205037,
+        "realDate": "2026-11-26"
+      },
+      {
+        "id": 1796405242834,
+        "type": "expense",
+        "amount": 40.56,
+        "cat": "Lazer",
+        "subcat": "",
+        "desc": "Outros (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405242833,
+        "realDate": "2026-11-26"
+      },
+      {
+        "id": 1796405284992,
+        "type": "expense",
+        "amount": 242.68,
+        "cat": "Saúde",
+        "subcat": "academia",
+        "desc": "Rescisão de contrato(rafa) (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405284991,
+        "realDate": "2026-11-26"
+      },
+      {
+        "id": 1796405300372,
+        "type": "expense",
+        "amount": 100.68,
+        "cat": "Saúde",
+        "subcat": "academia",
+        "desc": "recisao de contrato(kelvin) (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796405300371,
+        "realDate": "2026-11-26"
+      },
+      {
+        "id": 1796419189219,
+        "type": "expense",
+        "amount": 136,
+        "cat": "PET",
+        "subcat": "Areia",
+        "desc": "Agropecuária galpão do boiadeiro (🟡 Banco do Brasil)",
+        "date": "2027-01-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1796419189218,
+        "realDate": "2026-12-04"
+      },
+      {
         "id": 1786474449951,
         "type": "expense",
         "amount": 440,
@@ -1093,6 +1158,31 @@
         "realDate": "2026-11-07"
       },
       {
+        "id": 1796419296417,
+        "type": "expense",
+        "amount": 800,
+        "cat": "Moradia",
+        "subcat": "Aluguel",
+        "desc": "💰 Aluguel",
+        "date": "2026-12-10",
+        "payment": "dinheiro",
+        "source": "recorrente",
+        "subId": 1785843708959
+      },
+      {
+        "id": 1796496520172,
+        "type": "expense",
+        "amount": 46.81,
+        "cat": "Espiritualidade",
+        "subcat": "Bebidas",
+        "desc": "N.B. Dal Santos & Cia Ltda (🏦 Inter)",
+        "date": "2026-12-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1796496520171,
+        "realDate": "2026-12-05"
+      },
+      {
         "id": 1793735084878,
         "type": "expense",
         "amount": 108.9,
@@ -1223,58 +1313,6 @@
         "realDate": "2026-11-08"
       },
       {
-        "id": 1796405205038,
-        "type": "expense",
-        "amount": 106.5,
-        "cat": "Alimentação",
-        "subcat": "Mercado",
-        "desc": "Dalcenter (🟡 Banco do Brasil)",
-        "date": "2026-12-06",
-        "source": "cartao",
-        "card": "bb",
-        "purchaseId": 1796405205037,
-        "realDate": "2026-11-26"
-      },
-      {
-        "id": 1796405242834,
-        "type": "expense",
-        "amount": 40.56,
-        "cat": "Lazer",
-        "subcat": "",
-        "desc": "Outros (🟡 Banco do Brasil)",
-        "date": "2026-12-06",
-        "source": "cartao",
-        "card": "bb",
-        "purchaseId": 1796405242833,
-        "realDate": "2026-11-26"
-      },
-      {
-        "id": 1796405284992,
-        "type": "expense",
-        "amount": 242.68,
-        "cat": "Saúde",
-        "subcat": "academia",
-        "desc": "Rescisão de contrato(rafa) (🟡 Banco do Brasil)",
-        "date": "2026-12-06",
-        "source": "cartao",
-        "card": "bb",
-        "purchaseId": 1796405284991,
-        "realDate": "2026-11-26"
-      },
-      {
-        "id": 1796405300372,
-        "type": "expense",
-        "amount": 100.68,
-        "cat": "Saúde",
-        "subcat": "academia",
-        "desc": "recisao de contrato(kelvin) (🟡 Banco do Brasil)",
-        "date": "2026-12-06",
-        "source": "cartao",
-        "card": "bb",
-        "purchaseId": 1796405300371,
-        "realDate": "2026-11-26"
-      },
-      {
         "id": 1796302671001,
         "type": "income",
         "amount": 5580,
@@ -1373,6 +1411,17 @@
         "date": "2026-12-04",
         "payment": "dinheiro",
         "paymentAccount": ""
+      },
+      {
+        "id": 1796419264242,
+        "type": "expense",
+        "amount": 105.2,
+        "cat": "PET",
+        "subcat": "Alimentação",
+        "desc": "Ração",
+        "date": "2026-12-04",
+        "payment": "pix",
+        "paymentAccount": "nubank"
       },
       {
         "id": 1796302634417,
@@ -5022,6 +5071,28 @@
         "subId": 1788433228417
       },
       {
+        "id": 1796496520171,
+        "card": "inter",
+        "date": "2026-12-05",
+        "desc": "N.B. Dal Santos & Cia Ltda",
+        "cat": "Espiritualidade",
+        "subcat": "Bebidas",
+        "total": 46.81,
+        "parcelas": 1,
+        "installmentVal": 46.81
+      },
+      {
+        "id": 1796419189218,
+        "card": "bb",
+        "date": "2026-12-04",
+        "desc": "Agropecuária galpão do boiadeiro",
+        "cat": "PET",
+        "subcat": "Areia",
+        "total": 136,
+        "parcelas": 1,
+        "installmentVal": 136
+      },
+      {
         "id": 1796404911465,
         "card": "bb",
         "date": "2026-11-30",
@@ -8157,22 +8228,6 @@
         "cat": "Moradia",
         "subcat": "Aluguel",
         "card": "dinheiro",
-        "confirmedMonths": [
-          "2026-08",
-          "2026-09"
-        ]
-      },
-      {
-        "id": 1786019977358,
-        "name": "Parcela do terreno",
-        "emoji": "☁️",
-        "type": "expense",
-        "value": 1216.56,
-        "day": 10,
-        "cat": "Terreno",
-        "subcat": "Parcela",
-        "card": "pix",
-        "pixAccount": "inter",
         "confirmedMonths": [
           "2026-08",
           "2026-09",
