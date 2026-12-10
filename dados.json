@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-07T14:56:35.676Z",
+  "savedAt": "2026-12-10T19:49:26.548Z",
   "data": {
     "fp_cats": [
       {
@@ -677,6 +677,19 @@
         "card": "inter",
         "purchaseId": 1793735015915,
         "realDate": "2027-01-10"
+      },
+      {
+        "id": 1796932161688,
+        "type": "expense",
+        "amount": 21.150000000000002,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "N.B. Dal Santos & Cia Ltda (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1796932161687,
+        "realDate": "2026-12-10"
       },
       {
         "id": 1796404911466,
@@ -5059,6 +5072,17 @@
     ],
     "fp_car_purchases": [
       {
+        "id": 1796932161687,
+        "card": "inter",
+        "date": "2026-12-10",
+        "desc": "N.B. Dal Santos & Cia Ltda",
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "total": 21.150000000000002,
+        "parcelas": 1,
+        "installmentVal": 21.150000000000002
+      },
+      {
         "id": 1794567634998,
         "card": "nubank",
         "date": "2026-12-06",
@@ -7886,9 +7910,10 @@
         "name": "Entrada da casa",
         "emoji": "💵",
         "color": "accent",
-        "goal": 250,
+        "goal": 250000,
         "monthly": 0,
-        "notes": ""
+        "notes": "",
+        "rate": 0
       }
     ],
     "fp_invest_aportes": [
