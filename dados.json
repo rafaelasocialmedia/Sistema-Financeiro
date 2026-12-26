@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-18T15:39:08.336Z",
+  "savedAt": "2026-12-26T13:22:33.868Z",
   "data": {
     "fp_cats": [
       {
@@ -563,6 +563,19 @@
         "realDate": "2027-03-10"
       },
       {
+        "id": 1798291243823,
+        "type": "expense",
+        "amount": 96.65333333333332,
+        "cat": "PET",
+        "subcat": "Saude",
+        "desc": "Consulta (🏦 Inter 3/3)",
+        "date": "2027-03-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798291243820,
+        "realDate": "2027-03-10"
+      },
+      {
         "id": 1786474449953,
         "type": "expense",
         "amount": 440,
@@ -612,6 +625,32 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1793735015915,
+        "realDate": "2027-02-10"
+      },
+      {
+        "id": 1798291243822,
+        "type": "expense",
+        "amount": 96.65333333333332,
+        "cat": "PET",
+        "subcat": "Saude",
+        "desc": "Consulta (🏦 Inter 2/3)",
+        "date": "2027-02-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798291243820,
+        "realDate": "2027-02-10"
+      },
+      {
+        "id": 1798291283982,
+        "type": "expense",
+        "amount": 270.935,
+        "cat": "Ateliê",
+        "subcat": "",
+        "desc": "Tecidos (🏦 Inter 2/2)",
+        "date": "2027-02-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798291283980,
         "realDate": "2027-02-10"
       },
       {
@@ -676,6 +715,32 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1793735015915,
+        "realDate": "2027-01-10"
+      },
+      {
+        "id": 1798291243821,
+        "type": "expense",
+        "amount": 96.65333333333332,
+        "cat": "PET",
+        "subcat": "Saude",
+        "desc": "Consulta (🏦 Inter 1/3)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798291243820,
+        "realDate": "2027-01-10"
+      },
+      {
+        "id": 1798291283981,
+        "type": "expense",
+        "amount": 270.935,
+        "cat": "Ateliê",
+        "subcat": "",
+        "desc": "Tecidos (🏦 Inter 1/2)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798291283980,
         "realDate": "2027-01-10"
       },
       {
@@ -5072,6 +5137,28 @@
     ],
     "fp_car_purchases": [
       {
+        "id": 1798291243820,
+        "card": "inter",
+        "date": "2026-12-26",
+        "desc": "Consulta",
+        "cat": "PET",
+        "subcat": "Saude",
+        "total": 289.96,
+        "parcelas": 3,
+        "installmentVal": 96.65333333333332
+      },
+      {
+        "id": 1798291283980,
+        "card": "inter",
+        "date": "2026-12-19",
+        "desc": "Tecidos",
+        "cat": "Ateliê",
+        "subcat": "",
+        "total": 541.87,
+        "parcelas": 2,
+        "installmentVal": 270.935
+      },
+      {
         "id": 1794567634998,
         "card": "nubank",
         "date": "2026-12-06",
@@ -5283,6 +5370,18 @@
         "parcelas": 1,
         "installmentVal": 120,
         "subId": 1788433286663
+      },
+      {
+        "id": 1797605125030,
+        "card": "nubank",
+        "date": "2026-11-15",
+        "desc": "🔄 Luz",
+        "cat": "Contas",
+        "subcat": "Luz",
+        "total": 306,
+        "parcelas": 1,
+        "installmentVal": 306,
+        "subId": 1779322392668
       },
       {
         "id": 1794609053567,
@@ -7843,18 +7942,6 @@
         "total": 492.48,
         "parcelas": 9,
         "installmentVal": 54.72
-      },
-      {
-        "id": 1797605125030,
-        "card": "nubank",
-        "date": "2026-11-15",
-        "desc": "🔄 Luz",
-        "cat": "Contas",
-        "subcat": "Luz",
-        "total": 306,
-        "parcelas": 1,
-        "installmentVal": 306,
-        "subId": 1779322392668
       }
     ],
     "fp_invest_boxes": [
