@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:38:17.048Z",
+  "savedAt": "2026-12-28T14:39:05.202Z",
   "data": {
     "fp_cats": [
       {
@@ -928,7 +928,7 @@
       {
         "id": 1798468641079,
         "type": "expense",
-        "amount": 125.8,
+        "amount": 15.8,
         "cat": "Transporte",
         "subcat": "",
         "desc": "99 (🏦 Inter)",
@@ -5529,9 +5529,9 @@
         "desc": "99",
         "cat": "Transporte",
         "subcat": "",
-        "total": 125.8,
+        "total": 15.8,
         "parcelas": 1,
-        "installmentVal": 125.8
+        "installmentVal": 15.8
       },
       {
         "id": 1798468661383,
