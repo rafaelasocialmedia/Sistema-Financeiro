@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:43:56.274Z",
+  "savedAt": "2026-12-28T14:44:11.394Z",
   "data": {
     "fp_cats": [
       {
@@ -1105,6 +1105,19 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798469031111,
+        "realDate": "2026-12-12"
+      },
+      {
+        "id": 1798469046565,
+        "type": "expense",
+        "amount": 88,
+        "cat": "Lazer",
+        "subcat": "",
+        "desc": "presente (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798469046564,
         "realDate": "2026-12-12"
       },
       {
@@ -5818,6 +5831,17 @@
         "total": 9.3,
         "parcelas": 1,
         "installmentVal": 9.3
+      },
+      {
+        "id": 1798469046564,
+        "card": "inter",
+        "date": "2026-12-12",
+        "desc": "presente",
+        "cat": "Lazer",
+        "subcat": "",
+        "total": 88,
+        "parcelas": 1,
+        "installmentVal": 88
       },
       {
         "id": 1794567634998,
