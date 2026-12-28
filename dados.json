@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:52:35.531Z",
+  "savedAt": "2026-12-28T14:59:39.550Z",
   "data": {
     "fp_cats": [
       {
@@ -641,19 +641,6 @@
         "realDate": "2027-02-10"
       },
       {
-        "id": 1798291283982,
-        "type": "expense",
-        "amount": 270.935,
-        "cat": "Ateliê",
-        "subcat": "",
-        "desc": "Tecidos (🏦 Inter 2/2)",
-        "date": "2027-02-10",
-        "source": "cartao",
-        "card": "inter",
-        "purchaseId": 1798291283980,
-        "realDate": "2027-02-10"
-      },
-      {
         "id": 1798468541625,
         "type": "expense",
         "amount": 270.94,
@@ -741,19 +728,6 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798291243820,
-        "realDate": "2027-01-10"
-      },
-      {
-        "id": 1798291283981,
-        "type": "expense",
-        "amount": 270.935,
-        "cat": "Ateliê",
-        "subcat": "",
-        "desc": "Tecidos (🏦 Inter 1/2)",
-        "date": "2027-01-10",
-        "source": "cartao",
-        "card": "inter",
-        "purchaseId": 1798291283980,
         "realDate": "2027-01-10"
       },
       {
@@ -5843,17 +5817,6 @@
         "total": 12.1,
         "parcelas": 1,
         "installmentVal": 12.1
-      },
-      {
-        "id": 1798291283980,
-        "card": "inter",
-        "date": "2026-12-19",
-        "desc": "Tecidos",
-        "cat": "Ateliê",
-        "subcat": "",
-        "total": 541.87,
-        "parcelas": 2,
-        "installmentVal": 270.935
       },
       {
         "id": 1798468495790,
