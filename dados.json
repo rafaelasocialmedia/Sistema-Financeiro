@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:44:28.446Z",
+  "savedAt": "2026-12-28T14:44:48.903Z",
   "data": {
     "fp_cats": [
       {
@@ -1131,6 +1131,19 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798469063881,
+        "realDate": "2026-12-12"
+      },
+      {
+        "id": 1798469084057,
+        "type": "expense",
+        "amount": 4.5,
+        "cat": "Espiritualidade",
+        "subcat": "",
+        "desc": "ubira (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798469084056,
         "realDate": "2026-12-12"
       },
       {
@@ -5866,6 +5879,17 @@
         "total": 69.9,
         "parcelas": 1,
         "installmentVal": 69.9
+      },
+      {
+        "id": 1798469084056,
+        "card": "inter",
+        "date": "2026-12-12",
+        "desc": "ubira",
+        "cat": "Espiritualidade",
+        "subcat": "",
+        "total": 4.5,
+        "parcelas": 1,
+        "installmentVal": 4.5
       },
       {
         "id": 1794567634998,
