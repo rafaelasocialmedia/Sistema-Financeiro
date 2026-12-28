@@ -2982,7 +2982,7 @@ function refreshPage(page) {
   if (page === 'terreno')      renderTerreno();
   if (page === 'extra')        { renderExtraPage(); }
   if (page === 'cartoes')      { populateCarCatSelect(); renderCartoes(); }
-  if (page === 'invest')       renderInvest();
+  if (page === 'invest')       { INV_OPEN = {}; renderInvest(); } // ao entrar em Metas, tudo fechado
   if (page === 'atelie')       renderAtelie();
   if (page === 'anual')        { renderAnualPage(); }
   if (page === 'categories')   { renderCatsPage(); updateGithubSyncUI(); }
@@ -8066,6 +8066,19 @@ function calcMonthSuggestion() {
   return Math.max(0, sobra * 0.5); // suggest 50% of what's left
 }
 
+// Caixinhas abertas nesta visita à aba. Em memória de propósito: ao entrar
+// em Metas, todas começam fechadas.
+var INV_OPEN = {};
+function toggleInvBox(id) {
+  var det = document.getElementById('inv-det-' + id);
+  var arr = document.getElementById('inv-arrow-' + id);
+  if (!det) return;
+  var open = det.style.display === 'none';
+  det.style.display = open ? 'block' : 'none';
+  if (arr) arr.textContent = open ? '▾' : '▸';
+  if (open) INV_OPEN[id] = true; else delete INV_OPEN[id];
+}
+
 function renderInvest() {
   seedInvestIfNeeded();
   populateInvestSelects();
@@ -8169,21 +8182,33 @@ function renderInvest() {
           projMonths = months;
         }
 
+        var invOpen = !!INV_OPEN[b.id];
         return '<div class="panel" style="border-color:'+color+';background:'+colorDim+';margin-bottom:0">'
-          +'<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px">'
-            +'<div style="display:flex;align-items:center;gap:10px">'
-              +'<span style="font-size:28px">'+b.emoji+'</span>'
-              +'<div>'
+          // Cabeçalho (sempre visível): toque para abrir/fechar os detalhes
+          +'<div onclick="toggleInvBox(\''+b.id+'\')" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px" title="Toque para ver os detalhes">'
+            +'<div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">'
+              +'<span id="inv-arrow-'+b.id+'" style="font-size:11px;color:var(--text-muted);width:10px">'+(invOpen?'▾':'▸')+'</span>'
+              +'<span style="font-size:26px">'+b.emoji+'</span>'
+              +'<div style="min-width:0">'
                 +'<div style="font-weight:700;font-size:15px">'+escHtml(b.name)+'</div>'
                 +(b.notes?'<div style="font-size:11px;color:var(--text-muted);margin-top:2px">'+escHtml(b.notes)+'</div>':'')
               +'</div>'
             +'</div>'
-            +'<button class="btn btn-ghost btn-sm" onclick="openEditInvestBoxModal(\''+b.id+'\')" title="Editar">✏️</button>'
-            +'<button class="btn btn-danger btn-sm" onclick="deleteInvestBox(\''+b.id+'\')">✕</button>'
+            +'<span style="font-family:var(--font-num);font-weight:700;font-size:16px;color:'+color+';white-space:nowrap">'+fmt(realBalance)+'</span>'
           +'</div>'
-          +'<div style="display:flex;justify-content:space-between;margin-bottom:4px">'
-            +'<span style="font-size:13px;color:var(--text-muted)">Saldo real (c/ juros)</span>'
-            +'<span style="font-family:var(--font-num);font-weight:700;font-size:16px;color:'+color+'">'+fmt(realBalance)+'</span>'
+          +'<div class="progress-bar" style="height:8px;border-radius:4px;margin-top:10px">'
+            +'<div class="progress-fill" style="width:'+pct.toFixed(1)+'%;background:'+color+';border-radius:4px"></div>'
+          +'</div>'
+          +'<div style="display:flex;justify-content:space-between;margin-top:5px;font-size:12px">'
+            +'<span style="color:'+color+'">'+pct.toFixed(1)+'% atingido</span>'
+            +(done?'<span style="color:var(--accent)">✅ Meta atingida!</span>'
+                  :'<span style="color:var(--text-muted)">Faltam '+fmt(remaining)+'</span>')
+          +'</div>'
+          // Detalhes (começam fechados)
+          +'<div id="inv-det-'+b.id+'" style="display:'+(invOpen?'block':'none')+';margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">'
+          +'<div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px">'
+            +'<button class="btn btn-ghost btn-sm" onclick="openEditInvestBoxModal(\''+b.id+'\')" title="Editar">✏️ Editar</button>'
+            +'<button class="btn btn-danger btn-sm" onclick="deleteInvestBox(\''+b.id+'\')">✕</button>'
           +'</div>'
           +'<div style="display:flex;justify-content:space-between;margin-bottom:4px">'
             +'<span style="font-size:12px;color:var(--text-muted)">Aportado</span>'
@@ -8198,14 +8223,6 @@ function renderInvest() {
           +'<div style="display:flex;justify-content:space-between;margin-bottom:10px">'
             +'<span style="font-size:12px;color:var(--text-muted)">Meta</span>'
             +'<span style="font-family:var(--font-num);font-size:12px;color:var(--text-muted)">'+fmt(b.goal)+'</span>'
-          +'</div>'
-          +'<div class="progress-bar" style="height:10px;border-radius:5px">'
-            +'<div class="progress-fill" style="width:'+pct.toFixed(1)+'%;background:'+color+';border-radius:5px"></div>'
-          +'</div>'
-          +'<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px">'
-            +'<span style="color:'+color+'">'+pct.toFixed(1)+'% atingido</span>'
-            +(done?'<span style="color:var(--accent)">✅ Meta atingida!</span>'
-                  :'<span style="color:var(--text-muted)">Faltam '+fmt(remaining)+'</span>')
           +'</div>'
           +(projMonths&&!done
             ?'<div style="margin-top:8px;padding:6px 10px;background:var(--card);border-radius:6px;font-size:12px;color:var(--text-muted)">'
@@ -8232,6 +8249,7 @@ function renderInvest() {
           })()
           +'<div style="margin-top:6px;font-size:12px;color:var(--text-muted)">'
             +boxAportes.length+' lançamento'+(boxAportes.length!==1?'s':'')+' registrado'+(boxAportes.length!==1?'s':'')
+          +'</div>'
           +'</div>'
           +'</div>';
       }).join('')
