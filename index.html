@@ -4024,6 +4024,7 @@ function saveEditTx() {
   notify('✓ Transação atualizada!');
   renderTxTable();
   renderDashboard();
+  if (document.getElementById('atl-costs-table')) renderAtelie();
   if (document.getElementById('ter-chart') && typeof renderTerChart === 'function') renderTerChart();
 }
 
@@ -4494,6 +4495,7 @@ function saveEditCar() {
   renderCartoesTable();
   renderTxTable();
   renderDashboard();
+  if (document.getElementById('atl-costs-table')) renderAtelie();
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -4917,6 +4919,7 @@ function deleteTx(id) {
   renderSubscriptions();
   renderDashboard();
   if (document.getElementById('ter-paid') && typeof renderTerreno === 'function') renderTerreno();
+  if (document.getElementById('atl-costs-table')) renderAtelie();
   if (document.getElementById('ter-chart') && typeof renderTerChart === 'function') renderTerChart();
 }
 
@@ -8331,6 +8334,30 @@ function renderInvestHistory() {
 function loadAtlSales()       { return loadKey('atelie_sales',  []); }
 function saveAtlSales(v)      { saveKey('atelie_sales',  v); }
 function loadAtlCosts()       { return loadKey('atelie_costs',  []); }
+
+// Custos do Ateliê = os lançados na própria aba + as DESPESAS lançadas em
+// Movimentos com a categoria "Ateliê" (aparecem aqui sozinhas, sem lançar de
+// novo). Só leitura: nada é copiado nem duplicado no armazenamento.
+// Fica de fora o que o próprio Ateliê já espelhou em Movimentos (compras no
+// cartão ML), pra não contar duas vezes.
+function getAtlCostsAll() {
+  var own = loadAtlCosts();
+  var fromMov = loadKey('transactions').filter(function(t) {
+    if (t.type !== 'expense' || t.cat !== 'Ateliê') return false;
+    if (t.atelieCost) return false;                                    // espelho criado pelo Ateliê (novo)
+    if (typeof t.desc === 'string' && t.desc.indexOf('Ateliê: ') === 0) return false; // espelho criado pelo Ateliê (antigo)
+    return !!(t.realDate || t.date);
+  }).map(function(t) {
+    var d = t.realDate || t.date;
+    return {
+      id: 'mov-' + t.id, fromMov: true, txId: t.id, purchaseId: t.purchaseId || null,
+      cat: (COST_CAT_EMOJIS[t.subcat] ? t.subcat : 'Outros'),
+      payment: t.card || 'dinheiro',
+      desc: t.desc || '', value: t.amount, date: d, month: d.slice(0,7)
+    };
+  });
+  return own.concat(fromMov);
+}
 function saveAtlCosts(v)      { saveKey('atelie_costs',  v); }
 
 var COST_CAT_EMOJIS = {
@@ -8422,7 +8449,7 @@ function addAtlCost() {
     var billing = getBillingMonth({card:'ml', date:date, parcelas:1, installmentVal:value});
     var bp = billing.split('-');
     var txDate = bp[0]+'-'+bp[1]+'-'+String(CARDS['ml'].venc).padStart(2,'0');
-    txs.push({id:purchaseId+1, type:'expense', amount:value, cat:'Ateliê', subcat:cat, desc:'Ateliê: '+desc+' (🟢 ML)', date:txDate, source:'cartao', card:'ml', purchaseId:purchaseId});
+    txs.push({id:purchaseId+1, type:'expense', amount:value, cat:'Ateliê', subcat:cat, desc:'Ateliê: '+desc+' (🟢 ML)', date:txDate, source:'cartao', card:'ml', purchaseId:purchaseId, atelieCost:true});
     saveKey('transactions', txs);
   }
 
@@ -8771,7 +8798,7 @@ function atlTab(name) {
 function renderAtelie() {
   var mk       = curMonthKey();
   var allSales = loadAtlSales();
-  var allCosts = loadAtlCosts();
+  var allCosts = getAtlCostsAll();
   var sales    = allSales.filter(function(s){return s.month===mk;});
   var costs    = allCosts.filter(function(c){return c.month===mk;});
 
@@ -8827,7 +8854,7 @@ function renderAtlTables() {
   var mk          = curMonthKey();
   var fChannel    = document.getElementById('atl-filter-channel')?document.getElementById('atl-filter-channel').value:'';
   var sales       = loadAtlSales().filter(function(s){return s.month===mk;});
-  var costs       = loadAtlCosts().filter(function(c){return c.month===mk;});
+  var costs       = getAtlCostsAll().filter(function(c){return c.month===mk;}).sort(function(a,b){return b.date.localeCompare(a.date);});
   if (fChannel) sales = sales.filter(function(s){return s.channel===fChannel;});
 
   // Sales table
@@ -8862,7 +8889,7 @@ function renderAtlTables() {
     ctbody.innerHTML = costs.map(function(c){
       var CARD_LABELS = {inter:'🏦 Inter', nubank:'💜 Nubank', bb:'🟡 B.B', ml:'🟢 ML', dinheiro:'💵 Dinheiro/Pix'};
       var payLabel = CARD_LABELS[c.payment] || '💵 Dinheiro/Pix';
-      var isCartao = c.payment && c.payment !== 'dinheiro';
+      var isCartao = c.payment && c.payment !== 'dinheiro' && !c.fromMov;
       var reembBtn = isCartao
         ? (c.reembolsado
             ? '<span style="font-size:11px;color:var(--accent)">✅ Reembolsado</span>'
@@ -8871,10 +8898,12 @@ function renderAtlTables() {
       return '<tr style="'+(isCartao&&!c.reembolsado?'background:rgba(255,209,102,0.04)':'')+'">'
         +'<td>'+fmtDate(c.date)+'</td>'
         +'<td>'+(COST_CAT_EMOJIS[c.cat]||'💸')+' '+escHtml(c.cat)+'</td>'
-        +'<td>'+escHtml(c.desc)+'</td>'
+        +'<td>'+escHtml(c.desc)+(c.fromMov?' <span style="font-size:10px;background:var(--blue-dim);border-radius:10px;padding:2px 6px;color:var(--blue)" title="Lançado em Movimentos">↔ Movimentos</span>':'')+'</td>'
         +'<td style="font-size:12px;color:var(--text-muted)">'+payLabel+'<br>'+reembBtn+'</td>'
         +'<td class="amount-neg">'+fmt(c.value)+'</td>'
-        +'<td><button class="btn btn-ghost btn-sm" onclick="openEditAtlCostModal('+c.id+')" title="Editar">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteAtlCost('+c.id+')">✕</button></td>'
+        +'<td>'+(c.fromMov
+            ? '<button class="btn btn-ghost btn-sm" onclick="'+(c.purchaseId?'openEditCarModal('+c.purchaseId+')':'openEditTxModal('+c.txId+')')+'" title="Editar em Movimentos">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteTx('+c.txId+')">✕</button>'
+            : '<button class="btn btn-ghost btn-sm" onclick="openEditAtlCostModal('+c.id+')" title="Editar">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteAtlCost('+c.id+')">✕</button>')+'</td>'
         +'</tr>';
     }).join('');
   }
@@ -9813,6 +9842,25 @@ function confirmNfceImport() {
     });
     if (changed) saveKey('cats', cats);
    } catch(e) { console.error('migrateTerrenoSubcats falhou:', e); }
+  })();
+
+  // Subcategorias da categoria "Ateliê" = categorias de custo do Ateliê, pra
+  // classificar a compra já em Movimentos (só acrescenta o que não existe).
+  (function migrateAtelieSubcats() {
+   try {
+    var cats = getCats();
+    var at   = cats.find(function(c){ return c.name === 'Ateliê'; });
+    if (!at) return;
+    if (!at.subcategories) at.subcategories = [];
+    var changed = false;
+    ['Tecido','Linha','Aviamentos','Embalagem','Ferramentas','Frete','Outros'].forEach(function(name) {
+      if (!at.subcategories.find(function(sc){ return sc.name === name; })) {
+        at.subcategories.push({ id: 'atl_'+name, name: name });
+        changed = true;
+      }
+    });
+    if (changed) saveKey('cats', cats);
+   } catch(e) { console.error('migrateAtelieSubcats falhou:', e); }
   })();
 
   try { renderDashboard(); } catch(e) { console.error('renderDashboard falhou:', e); }
