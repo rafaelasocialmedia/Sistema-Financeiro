@@ -580,12 +580,12 @@
           <div class="card-value gold" id="d-debt">R$ 0,00</div>
           <div class="card-change" id="d-debt-n">0 parcelas ativas</div>
           <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:3px">
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>🔄 Recorrentes</span><span id="d-debt-recorr" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
-            <div id="d-debt-recorr-list" style="margin:0 0 4px 0"></div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>📦 Parceladas</span><span id="d-debt-parc" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
-            <div id="d-debt-parc-list" style="margin:0 0 4px 0"></div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>🏗️ Terreno</span><span id="d-debt-terreno" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
-            <div id="d-debt-terreno-list" style="margin:0 0 4px 0"></div>
+            <div onclick="toggleDebtList('recorr')" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);cursor:pointer" title="Toque para ver os itens"><span>🔄 Recorrentes <span id="d-debt-recorr-arrow" style="font-size:9px">▸</span></span><span id="d-debt-recorr" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
+            <div id="d-debt-recorr-list" style="margin:0 0 4px 0;display:none"></div>
+            <div onclick="toggleDebtList('parc')" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);cursor:pointer" title="Toque para ver os itens"><span>📦 Parceladas <span id="d-debt-parc-arrow" style="font-size:9px">▸</span></span><span id="d-debt-parc" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
+            <div id="d-debt-parc-list" style="margin:0 0 4px 0;display:none"></div>
+            <div onclick="toggleDebtList('terreno')" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);cursor:pointer" title="Toque para ver os itens"><span>🏗️ Terreno <span id="d-debt-terreno-arrow" style="font-size:9px">▸</span></span><span id="d-debt-terreno" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
+            <div id="d-debt-terreno-list" style="margin:0 0 4px 0;display:none"></div>
           </div>
         </div>
       </div>
@@ -5175,6 +5175,16 @@ function renderDashIntegrated() {
   } else if (sugEl) {
     sugEl.style.display = 'none';
   }
+}
+
+// Abre/fecha a lista de itens de uma linha do card "Parcelas do Mês".
+function toggleDebtList(key) {
+  var list = document.getElementById('d-debt-' + key + '-list');
+  var arrow = document.getElementById('d-debt-' + key + '-arrow');
+  if (!list) return;
+  var open = list.style.display === 'none';
+  list.style.display = open ? 'block' : 'none';
+  if (arrow) arrow.textContent = open ? '▾' : '▸';
 }
 
 // Lista o que compõe cada linha do card "Parcelas do Mês" (só exibição).
