@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:36:44.533Z",
+  "savedAt": "2026-12-28T14:37:10.650Z",
   "data": {
     "fp_cats": [
       {
@@ -911,6 +911,19 @@
         "card": "inter",
         "purchaseId": 1798468599897,
         "realDate": "2026-12-19"
+      },
+      {
+        "id": 1798468626175,
+        "type": "expense",
+        "amount": 159.99,
+        "cat": "Vestuário",
+        "subcat": "",
+        "desc": "calça jeans (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798468626174,
+        "realDate": "2026-12-18"
       },
       {
         "id": 1796404911466,
@@ -5458,6 +5471,17 @@
         "total": 85.26,
         "parcelas": 1,
         "installmentVal": 85.26
+      },
+      {
+        "id": 1798468626174,
+        "card": "inter",
+        "date": "2026-12-18",
+        "desc": "calça jeans",
+        "cat": "Vestuário",
+        "subcat": "",
+        "total": 159.99,
+        "parcelas": 1,
+        "installmentVal": 159.99
       },
       {
         "id": 1794567634998,
