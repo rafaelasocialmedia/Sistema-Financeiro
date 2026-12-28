@@ -581,8 +581,11 @@
           <div class="card-change" id="d-debt-n">0 parcelas ativas</div>
           <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:3px">
             <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>🔄 Recorrentes</span><span id="d-debt-recorr" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
+            <div id="d-debt-recorr-list" style="margin:0 0 4px 0"></div>
             <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>📦 Parceladas</span><span id="d-debt-parc" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
+            <div id="d-debt-parc-list" style="margin:0 0 4px 0"></div>
             <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>🏗️ Terreno</span><span id="d-debt-terreno" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
+            <div id="d-debt-terreno-list" style="margin:0 0 4px 0"></div>
           </div>
         </div>
       </div>
@@ -5174,6 +5177,41 @@ function renderDashIntegrated() {
   }
 }
 
+// Lista o que compõe cada linha do card "Parcelas do Mês" (só exibição).
+function renderDebtDetailLists(recorrCharges, installCharges, terD, terTotal, terPaidMk) {
+  function line(left, right) {
+    return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--text-muted);padding-left:18px">'
+      + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + left + '</span>'
+      + '<span style="font-family:var(--font-num);white-space:nowrap">' + right + '</span></div>';
+  }
+  function cardIcon(c) { return (typeof CARDS !== 'undefined' && CARDS[c.card] && CARDS[c.card].icon) ? CARDS[c.card].icon + ' ' : ''; }
+  function byValueDesc(a, b) { return b.installmentVal - a.installmentVal; }
+
+  var elR = document.getElementById('d-debt-recorr-list');
+  if (elR) {
+    elR.innerHTML = recorrCharges.length
+      ? recorrCharges.slice().sort(byValueDesc).map(function(c){
+          return line(cardIcon(c) + escHtml(c.desc || 'Sem descrição'), fmt(c.installmentVal));
+        }).join('')
+      : line('Nenhuma recorrente cobrada no cartão neste mês', '');
+  }
+  var elP = document.getElementById('d-debt-parc-list');
+  if (elP) {
+    elP.innerHTML = installCharges.length
+      ? installCharges.slice().sort(byValueDesc).map(function(c){
+          return line(cardIcon(c) + escHtml(c.desc || 'Sem descrição') + ' · ' + c.installmentN + '/' + c.parcelas, fmt(c.installmentVal));
+        }).join('')
+      : line('Nenhuma compra parcelada neste mês', '');
+  }
+  var elT = document.getElementById('d-debt-terreno-list');
+  if (elT) {
+    var nTer = terPaidMk ? terD.paid : terD.paid + 1;
+    elT.innerHTML = terTotal > 0
+      ? line('Parcela ' + nTer + ' de ' + terD.total + (terPaidMk ? ' · paga' : ''), fmt(terTotal))
+      : '';
+  }
+}
+
 function renderDashboard() {
   // Aplica o estado salvo (minimizado ou não) do Lançamento Rápido
   toggleQuickLaunch(loadQlMinimized() !== '1');
@@ -5228,6 +5266,9 @@ function renderDashboard() {
   var elDebtRecorr = document.getElementById('d-debt-recorr'); if (elDebtRecorr) elDebtRecorr.textContent = fmt(recorrTotal);
   var elDebtParc   = document.getElementById('d-debt-parc');   if (elDebtParc)   elDebtParc.textContent   = fmt(installTotal);
   var elDebtTer    = document.getElementById('d-debt-terreno'); if (elDebtTer)   elDebtTer.textContent    = fmt(terTotal);
+
+  // Descrição de cada grupo (o que compõe o valor de cima).
+  renderDebtDetailLists(recorrCharges, installCharges, terD, terTotal, terPaidMk);
 
   renderDashDollarCard();
   renderEstimativa();
