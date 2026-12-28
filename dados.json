@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:44:48.903Z",
+  "savedAt": "2026-12-28T14:44:59.875Z",
   "data": {
     "fp_cats": [
       {
@@ -1124,7 +1124,7 @@
         "id": 1798469063882,
         "type": "expense",
         "amount": 69.9,
-        "cat": "Lazer",
+        "cat": "Espiritualidade",
         "subcat": "",
         "desc": "presente (🏦 Inter)",
         "date": "2027-01-10",
@@ -5874,7 +5874,7 @@
         "card": "inter",
         "date": "2026-12-12",
         "desc": "presente",
-        "cat": "Lazer",
+        "cat": "Espiritualidade",
         "subcat": "",
         "total": 69.9,
         "parcelas": 1,
