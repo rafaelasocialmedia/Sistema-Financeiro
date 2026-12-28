@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:37:45.862Z",
+  "savedAt": "2026-12-28T14:38:17.048Z",
   "data": {
     "fp_cats": [
       {
@@ -949,6 +949,19 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798468661383,
+        "realDate": "2026-12-18"
+      },
+      {
+        "id": 1798468692349,
+        "type": "expense",
+        "amount": 109.1,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "Dalcenter (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798468692348,
         "realDate": "2026-12-18"
       },
       {
@@ -5530,6 +5543,17 @@
         "total": 119.6,
         "parcelas": 1,
         "installmentVal": 119.6
+      },
+      {
+        "id": 1798468692348,
+        "card": "inter",
+        "date": "2026-12-18",
+        "desc": "Dalcenter",
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "total": 109.1,
+        "parcelas": 1,
+        "installmentVal": 109.1
       },
       {
         "id": 1794567634998,
