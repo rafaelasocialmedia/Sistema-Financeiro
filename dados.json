@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T16:15:30.477Z",
+  "savedAt": "2026-12-28T16:15:39.273Z",
   "data": {
     "fp_cats": [
       {
@@ -9591,6 +9591,10 @@
         "subcat": "Mercado"
       },
       "SERETIDE DISKUS 50MCG+100MCG 60DOS": {
+        "cat": "Saúde",
+        "subcat": "Remedio"
+      },
+      "AERODINI 100MCG SPR 200DOSES": {
         "cat": "Saúde",
         "subcat": "Remedio"
       }
