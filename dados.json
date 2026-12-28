@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:37:25.529Z",
+  "savedAt": "2026-12-28T14:37:45.862Z",
   "data": {
     "fp_cats": [
       {
@@ -936,6 +936,19 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798468641078,
+        "realDate": "2026-12-18"
+      },
+      {
+        "id": 1798468661384,
+        "type": "expense",
+        "amount": 119.6,
+        "cat": "Lazer",
+        "subcat": "Lanches",
+        "desc": "la brasa (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798468661383,
         "realDate": "2026-12-18"
       },
       {
@@ -5506,6 +5519,17 @@
         "total": 125.8,
         "parcelas": 1,
         "installmentVal": 125.8
+      },
+      {
+        "id": 1798468661383,
+        "card": "inter",
+        "date": "2026-12-18",
+        "desc": "la brasa",
+        "cat": "Lazer",
+        "subcat": "Lanches",
+        "total": 119.6,
+        "parcelas": 1,
+        "installmentVal": 119.6
       },
       {
         "id": 1794567634998,
