@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:45:11.511Z",
+  "savedAt": "2026-12-28T14:45:37.630Z",
   "data": {
     "fp_cats": [
       {
@@ -1157,6 +1157,19 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798469106868,
+        "realDate": "2026-12-12"
+      },
+      {
+        "id": 1798469132560,
+        "type": "expense",
+        "amount": 98.32,
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "desc": "98,32 (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798469132559,
         "realDate": "2026-12-12"
       },
       {
@@ -5914,6 +5927,17 @@
         "total": 9.3,
         "parcelas": 1,
         "installmentVal": 9.3
+      },
+      {
+        "id": 1798469132559,
+        "card": "inter",
+        "date": "2026-12-12",
+        "desc": "98,32",
+        "cat": "Alimentação",
+        "subcat": "Mercado",
+        "total": 98.32,
+        "parcelas": 1,
+        "installmentVal": 98.32
       },
       {
         "id": 1794567634998,
