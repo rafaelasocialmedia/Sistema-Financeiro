@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:49:48.619Z",
+  "savedAt": "2026-12-28T14:51:06.700Z",
   "data": {
     "fp_cats": [
       {
@@ -1261,6 +1261,19 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798469325178,
+        "realDate": "2026-12-07"
+      },
+      {
+        "id": 1798469461538,
+        "type": "expense",
+        "amount": 24.9,
+        "cat": "Alimentação",
+        "subcat": "",
+        "desc": "nao sei (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798469461537,
         "realDate": "2026-12-07"
       },
       {
@@ -6121,6 +6134,28 @@
         "installmentVal": 25.9
       },
       {
+        "id": 1798469353674,
+        "card": "inter",
+        "date": "2026-12-07",
+        "desc": "ubira",
+        "cat": "Espiritualidade",
+        "subcat": "Artigos religiosos",
+        "total": 40.7,
+        "parcelas": 1,
+        "installmentVal": 40.7
+      },
+      {
+        "id": 1798469461537,
+        "card": "inter",
+        "date": "2026-12-07",
+        "desc": "nao sei",
+        "cat": "Alimentação",
+        "subcat": "",
+        "total": 24.9,
+        "parcelas": 1,
+        "installmentVal": 24.9
+      },
+      {
         "id": 1794567634998,
         "card": "nubank",
         "date": "2026-12-06",
@@ -6142,17 +6177,6 @@
         "total": 46.81,
         "parcelas": 1,
         "installmentVal": 46.81
-      },
-      {
-        "id": 1798469353674,
-        "card": "inter",
-        "date": "2026-12-07",
-        "desc": "ubira",
-        "cat": "Espiritualidade",
-        "subcat": "Artigos religiosos",
-        "total": 40.7,
-        "parcelas": 1,
-        "installmentVal": 40.7
       },
       {
         "id": 1796419189218,
