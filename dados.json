@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:46:05.109Z",
+  "savedAt": "2026-12-28T14:46:19.872Z",
   "data": {
     "fp_cats": [
       {
@@ -1196,6 +1196,19 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798469160089,
+        "realDate": "2026-12-11"
+      },
+      {
+        "id": 1798469175178,
+        "type": "expense",
+        "amount": 119.98,
+        "cat": "PET",
+        "subcat": "itens",
+        "desc": "arranhador (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798469175177,
         "realDate": "2026-12-11"
       },
       {
@@ -5986,6 +5999,17 @@
         "total": 10.2,
         "parcelas": 1,
         "installmentVal": 10.2
+      },
+      {
+        "id": 1798469175177,
+        "card": "inter",
+        "date": "2026-12-11",
+        "desc": "arranhador",
+        "cat": "PET",
+        "subcat": "itens",
+        "total": 119.98,
+        "parcelas": 1,
+        "installmentVal": 119.98
       },
       {
         "id": 1794567634998,
