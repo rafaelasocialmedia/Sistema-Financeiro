@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:33:18.942Z",
+  "savedAt": "2026-12-28T14:33:55.236Z",
   "data": {
     "fp_cats": [
       {
@@ -832,6 +832,19 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798468394385,
+        "realDate": "2026-12-20"
+      },
+      {
+        "id": 1798468432777,
+        "type": "expense",
+        "amount": 88,
+        "cat": "Lazer",
+        "subcat": "",
+        "desc": "garrafa de agua (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798468432776,
         "realDate": "2026-12-20"
       },
       {
@@ -5314,6 +5327,17 @@
         "total": 100,
         "parcelas": 1,
         "installmentVal": 100
+      },
+      {
+        "id": 1798468432776,
+        "card": "inter",
+        "date": "2026-12-20",
+        "desc": "garrafa de agua",
+        "cat": "Lazer",
+        "subcat": "",
+        "total": 88,
+        "parcelas": 1,
+        "installmentVal": 88
       },
       {
         "id": 1798291283980,
