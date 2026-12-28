@@ -1964,6 +1964,14 @@
         </div>
       </div>
 
+      <div class="sub-tabs" id="atl-subtabs">
+        <div class="sub-tab active" id="atl-tab-resumo"       onclick="atlTab('resumo')">📊 Resumo</div>
+        <div class="sub-tab"        id="atl-tab-vendas"       onclick="atlTab('vendas')">🛍️ Vendas</div>
+        <div class="sub-tab"        id="atl-tab-custos"       onclick="atlTab('custos')">🧾 Custos</div>
+        <div class="sub-tab"        id="atl-tab-adiantamentos" onclick="atlTab('adiantamentos')">💰 Adiantamentos</div>
+      </div>
+
+      <div class="atl-sec" id="atl-sec-resumo">
       <!-- Summary cards -->
       <div class="cards-grid">
         <div class="card">
@@ -1988,7 +1996,21 @@
         </div>
       </div>
 
+      <!-- Charts row -->
       <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">Receita vs Custo — 6 meses</div>
+          <svg id="atl-bar-chart" viewBox="0 0 300 170" style="width:100%;display:block"></svg>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Custos por Categoria</div>
+          <svg id="atl-donut-chart" viewBox="0 0 200 190" style="width:100%;display:block"></svg>
+          <div id="atl-donut-legend" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+        </div>
+      </div>
+      </div>
+
+      <div class="atl-sec" id="atl-sec-vendas" style="display:none">
         <!-- Register sale -->
         <div class="panel">
           <div class="panel-title">🛍️ Registrar Venda</div>
@@ -2033,6 +2055,26 @@
           </div>
         </div>
 
+      <!-- Sales history -->
+      <div class="panel">
+        <div class="panel-title">
+          Vendas
+          <select id="atl-filter-channel" onchange="renderAtlTables()" style="font-size:12px;padding:4px 8px">
+            <option value="">Todos os canais</option>
+            <option value="direto">Direto</option>
+            <option value="ml">Mercado Livre</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>Tipo</th><th>Canal</th><th>Descrição</th><th>Valor</th><th>Líquido</th><th></th></tr></thead>
+            <tbody id="atl-sales-table"></tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+
+      <div class="atl-sec" id="atl-sec-custos" style="display:none">
         <!-- Register cost -->
         <div class="panel">
           <div class="panel-title">🧾 Registrar Custo / Compra</div>
@@ -2072,21 +2114,20 @@
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Charts row -->
-      <div class="two-col">
-        <div class="panel">
-          <div class="panel-title">Receita vs Custo — 6 meses</div>
-          <svg id="atl-bar-chart" viewBox="0 0 300 170" style="width:100%;display:block"></svg>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Custos por Categoria</div>
-          <svg id="atl-donut-chart" viewBox="0 0 200 190" style="width:100%;display:block"></svg>
-          <div id="atl-donut-legend" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+      <!-- Costs history -->
+      <div class="panel">
+        <div class="panel-title">Custos / Compras</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>Categoria</th><th>Descrição</th><th>Pagamento</th><th>Valor</th><th></th></tr></thead>
+            <tbody id="atl-costs-table"></tbody>
+          </table>
         </div>
       </div>
+      </div>
 
+      <div class="atl-sec" id="atl-sec-adiantamentos" style="display:none">
       <!-- Adiantamentos -->
       <div class="panel">
         <div class="panel-title">
@@ -2131,35 +2172,8 @@
         <!-- Lista de adiantamentos -->
         <div id="atl-adiant-list"></div>
       </div>
-
-      <!-- Sales history -->
-      <div class="panel">
-        <div class="panel-title">
-          Vendas
-          <select id="atl-filter-channel" onchange="renderAtlTables()" style="font-size:12px;padding:4px 8px">
-            <option value="">Todos os canais</option>
-            <option value="direto">Direto</option>
-            <option value="ml">Mercado Livre</option>
-          </select>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Data</th><th>Tipo</th><th>Canal</th><th>Descrição</th><th>Valor</th><th>Líquido</th><th></th></tr></thead>
-            <tbody id="atl-sales-table"></tbody>
-          </table>
-        </div>
       </div>
 
-      <!-- Costs history -->
-      <div class="panel">
-        <div class="panel-title">Custos / Compras</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Data</th><th>Categoria</th><th>Descrição</th><th>Pagamento</th><th>Valor</th><th></th></tr></thead>
-            <tbody id="atl-costs-table"></tbody>
-          </table>
-        </div>
-      </div>
     </div>
 
     <!-- ═══════════ CATEGORIAS ═══════════ -->
@@ -8146,7 +8160,7 @@ function renderInvest() {
     return;
   }
 
-  boxesEl.innerHTML = '<div class="invest-boxes-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'
+  boxesEl.innerHTML = '<div class="invest-boxes-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start">'
     + boxes.map(function(b){
         var boxAportes    = aportes.filter(function(a){ return a.boxId===b.id; });
         var realAportes   = boxAportes.filter(function(a){ return a.tipo !== 'rendimento' && a.tipo !== 'resgate'; });
@@ -8742,6 +8756,18 @@ function renderAtlAdiant() {
   }).join('');
 }
 
+// Sub-abas do Ateliê (só mostram/escondem seções; os dados são os mesmos).
+var ATL_TAB = 'resumo';
+function atlTab(name) {
+  ATL_TAB = name;
+  ['resumo','vendas','custos','adiantamentos'].forEach(function(n) {
+    var sec = document.getElementById('atl-sec-' + n);
+    var tab = document.getElementById('atl-tab-' + n);
+    if (sec) sec.style.display = (n === name) ? '' : 'none';
+    if (tab) tab.classList.toggle('active', n === name);
+  });
+}
+
 function renderAtelie() {
   var mk       = curMonthKey();
   var allSales = loadAtlSales();
@@ -8794,6 +8820,7 @@ function renderAtelie() {
 
   renderAtlTables();
   renderAtlAdiant();
+  atlTab(ATL_TAB);
 }
 
 function renderAtlTables() {
