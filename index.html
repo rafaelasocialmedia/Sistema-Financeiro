@@ -582,6 +582,7 @@
           <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:3px">
             <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>🔄 Recorrentes</span><span id="d-debt-recorr" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
             <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>📦 Parceladas</span><span id="d-debt-parc" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>🏗️ Terreno</span><span id="d-debt-terreno" style="font-family:var(--font-num);color:var(--text)">R$ 0,00</span></div>
           </div>
         </div>
       </div>
@@ -2274,6 +2275,7 @@
             <button class="btn btn-ghost btn-sm" onclick="showTokenForm()" title="Trocar token">🔑 Trocar token</button>
           </div>
           <div style="margin-top:8px;font-size:12px;color:var(--text-muted)" id="github-last-sync"></div>
+          <div style="margin-top:6px;font-size:12px;color:var(--text-muted)" id="github-auto-status">🔄 Sincronização automática: aguardando...</div>
           <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)" id="github-remote-last-update">🕒 Arquivo atualizado pela última vez em: —</div>
         </div>
       </div>
@@ -2819,7 +2821,11 @@ function loadKey(k, fallback) {
   try { const v = localStorage.getItem('fp_'+k); return v ? JSON.parse(v) : fallback; }
   catch(e) { return fallback; }
 }
-function saveKey(k, v) { localStorage.setItem('fp_'+k, JSON.stringify(v)); }
+function saveKey(k, v) {
+  localStorage.setItem('fp_'+k, JSON.stringify(v));
+  // Avisa o sync automático que algo mudou (nunca pode quebrar o salvamento).
+  try { if (typeof onDataSaved === 'function') onDataSaved('fp_'+k); } catch(e) {}
+}
 
 // Helpers pra 2 valores que antes eram salvos "no jeito antigo" (texto cru,
 // sem JSON), pra passarem a usar loadKey/saveKey como todo o resto do app.
@@ -3019,6 +3025,8 @@ function clearGithubToken() {
   if (!confirm('Remover token de sync? O app continuará funcionando normalmente.')) return;
   localStorage.removeItem('fp_github_token');
   localStorage.removeItem('fp_github_last_sync');
+  localStorage.removeItem('fp_sync_base_sha');
+  localStorage.removeItem('fp_sync_base_hash');
   updateGithubSyncUI();
   notify('Token removido.');
 }
@@ -3161,9 +3169,12 @@ function syncToGithub() {
   })
   .then(function(r) {
     if (!r || !r.ok) { if (r) throw new Error('HTTP ' + r.status); return; }
-    localStorage.setItem('fp_github_last_sync', new Date().toISOString());
-    updateGithubSyncUI();
-    notify('✅ Dados salvos no GitHub com sucesso!');
+    return r.json().then(function(j) {
+      try { setSyncBase(j.content.sha, syncHash(backup.data)); } catch(e) {}
+      localStorage.setItem('fp_github_last_sync', new Date().toISOString());
+      updateGithubSyncUI();
+      notify('✅ Dados salvos no GitHub com sucesso!');
+    });
   })
   .catch(function(err) {
     notify('❌ Erro ao salvar: ' + err.message, true);
@@ -3192,6 +3203,7 @@ function syncFromGithub() {
     Object.keys(backup.data).forEach(function(k) {
       localStorage.setItem(k, JSON.stringify(backup.data[k]));
     });
+    try { setSyncBase(data.sha, syncHash(syncReadLocal())); } catch(e) {}
     localStorage.setItem('fp_github_last_sync', new Date().toISOString());
     updateGithubSyncUI();
     notify('✅ Dados carregados! Recarregando...');
@@ -3201,6 +3213,270 @@ function syncFromGithub() {
     notify('❌ Erro ao carregar: ' + err.message, true);
   });
 }
+// ══════════════════════════════════════════════════════════════
+// SYNC AUTOMÁTICO COM GITHUB
+//  • Ao abrir / voltar pro app: puxa do GitHub se houver versão mais nova
+//  • Ao lançar algo: envia sozinho depois de ~4 segundos
+//  • Se os dois lados mudaram: pergunta qual manter (nunca apaga em silêncio)
+// ══════════════════════════════════════════════════════════════
+// ==AUTOSYNC-START==
+var SYNC_AUTO = { ready:false, busy:false, waiting:false, paused:false, timer:null, lastCheck:0, again:false, retries:0 };
+
+function syncReadLocal() {
+  var d = {};
+  STORAGE_KEYS.forEach(function(k) {
+    var v = localStorage.getItem(k);
+    if (v === null) return;
+    try { d[k] = JSON.parse(v); } catch(e) { /* valor antigo em texto cru: ignora */ }
+  });
+  return d;
+}
+
+// "Impressão digital" dos dados (só pra saber se mudou). cyrb53.
+function syncHash(d) {
+  var s = '';
+  STORAGE_KEYS.forEach(function(k) { if (d[k] !== undefined) s += k + '=' + JSON.stringify(d[k]) + ';'; });
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (var i = 0; i < s.length; i++) {
+    var ch = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) + ':' + s.length;
+}
+
+// Aparelho "novo" = sem nenhum lançamento de verdade (o app cria categorias
+// e caixinhas padrão sozinho, então isso não conta).
+function syncIsLocalEmpty() {
+  var keys = ['fp_transactions','fp_subscriptions','fp_car_purchases','fp_invest_aportes',
+              'fp_atelie_sales','fp_extra_entries','fp_dollar_entries'];
+  return keys.every(function(k) {
+    var raw = localStorage.getItem(k);
+    if (raw === null) return true;
+    try { var v = JSON.parse(raw); return !v || !v.length; }
+    catch(e) { return false; } // dado estranho: por segurança NÃO trata como vazio
+  });
+}
+
+function setSyncBase(sha, hash) {
+  localStorage.setItem('fp_sync_base_sha', sha || '');
+  localStorage.setItem('fp_sync_base_hash', hash || '');
+  localStorage.setItem('fp_github_last_sync', new Date().toISOString());
+}
+
+function setSyncStatus(msg, isErr) {
+  var el = document.getElementById('github-auto-status');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.color = isErr ? 'var(--red)' : 'var(--text-muted)';
+}
+
+function syncHeaders(token, withBody) {
+  var h = { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json' };
+  if (withBody) h['Content-Type'] = 'application/json';
+  return h;
+}
+
+function syncDecode(b64) {
+  return JSON.parse(decodeURIComponent(escape(atob(b64.replace(/\n/g, '')))));
+}
+
+// Lê o dados.json do GitHub. Devolve {exists:false} ou {exists:true, sha, backup}.
+function fetchRemoteBackup(token) {
+  return fetch(GITHUB_API + '?t=' + Date.now(), { headers: syncHeaders(token), cache: 'no-store' })
+    .then(function(r) {
+      if (r.status === 404) return { exists: false };
+      if (r.status === 401 || r.status === 403) { var e = new Error('token'); e.auth = true; throw e; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(j) {
+      if (j.exists === false) return j;
+      // Arquivos acima de 1 MB vêm sem "content": busca pelo blob.
+      var getContent = j.content
+        ? Promise.resolve(j.content)
+        : fetch('https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO + '/git/blobs/' + j.sha,
+                { headers: syncHeaders(token), cache: 'no-store' })
+            .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function(b) { return b.content; });
+      return getContent.then(function(c) {
+        return { exists: true, sha: j.sha, backup: syncDecode(c) };
+      });
+    });
+}
+
+function syncPush(remoteSha, local, token) {
+  var hash = syncHash(local);
+  var backup = { version: '3.0', savedAt: new Date().toISOString(), data: local };
+  var body = {
+    message: 'FinPro sync ' + backup.savedAt,
+    content: btoa(unescape(encodeURIComponent(JSON.stringify(backup, null, 2))))
+  };
+  if (remoteSha) body.sha = remoteSha;
+  return fetch(GITHUB_API, { method: 'PUT', headers: syncHeaders(token, true), body: JSON.stringify(body) })
+    .then(function(r) {
+      // 409/422: alguém salvou no GitHub no meio do caminho — reavalia.
+      if (r.status === 409 || r.status === 422) { var e = new Error('conflito'); e.conflict = true; throw e; }
+      if (r.status === 401 || r.status === 403) { var e2 = new Error('token'); e2.auth = true; throw e2; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(j) {
+      setSyncBase(j.content.sha, hash);
+      SYNC_AUTO.retries = 0;
+    });
+}
+
+// Traz os dados do GitHub pra cá. Antes, guarda uma cópia de segurança dos
+// dados locais (fp_sync_safety_local) pra poder voltar atrás se precisar.
+function syncApplyRemote(remote, local, reason) {
+  var ae = document.activeElement;
+  if (reason === 'volta' && ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) {
+    SYNC_AUTO.lastCheck = 0; // tenta de novo depois, sem atrapalhar quem está digitando
+    setSyncStatus('⏳ Há atualização no GitHub — será aplicada quando você terminar de digitar.');
+    return;
+  }
+  try {
+    localStorage.setItem('fp_sync_safety_local', JSON.stringify({ savedAt: new Date().toISOString(), data: local }));
+  } catch(e) { /* sem espaço: segue sem a cópia extra */ }
+  var rdata = (remote.backup && remote.backup.data) || {};
+  STORAGE_KEYS.forEach(function(k) {
+    if (rdata[k] !== undefined) localStorage.setItem(k, JSON.stringify(rdata[k]));
+  });
+  setSyncBase(remote.sha, syncHash(syncReadLocal()));
+  setSyncStatus('✅ Atualizado a partir do GitHub.');
+  notify('☁️ Dados atualizados a partir do GitHub. Recarregando...');
+  SYNC_AUTO.waiting = true; // não deixa mais nada rodar até recarregar
+  setTimeout(function() { location.reload(); }, 1200);
+}
+
+function syncCountTx(d) { return (d && d.fp_transactions && d.fp_transactions.length) || 0; }
+function syncFmtDate(iso) { try { return iso ? new Date(iso).toLocaleString('pt-BR') : 'desconhecido'; } catch(e) { return 'desconhecido'; } }
+
+// Os dois lados mudaram: mostra a escolha em vez de decidir sozinho.
+function syncAskConflict(remote, local, token) {
+  SYNC_AUTO.waiting = true;
+  setSyncStatus('⚠️ Aguardando sua escolha: dados diferentes aqui e no GitHub.', true);
+  var old = document.getElementById('sync-conflict-overlay');
+  if (old) old.remove();
+  var rdata = (remote.backup && remote.backup.data) || {};
+  var ov = document.createElement('div');
+  ov.id = 'sync-conflict-overlay';
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+  ov.innerHTML =
+    '<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto">'
+    + '<div style="font-size:17px;font-weight:700;margin-bottom:8px">☁️ Os dados estão diferentes</div>'
+    + '<div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Este aparelho e o GitHub têm informações diferentes. Escolha qual versão vale. <strong>Nada será apagado sem você escolher.</strong></div>'
+    + '<div style="display:flex;gap:10px;margin-bottom:14px;font-size:12px">'
+    +   '<div style="flex:1;background:var(--surface);border-radius:var(--radius-sm);padding:10px"><div style="font-weight:700;margin-bottom:4px">📱 Este aparelho</div>'
+    +     syncCountTx(local) + (syncCountTx(local)===1?' transação':' transações') + '<br>Última mudança: ' + syncFmtDate(localStorage.getItem('fp_sync_local_changed_at')) + '</div>'
+    +   '<div style="flex:1;background:var(--surface);border-radius:var(--radius-sm);padding:10px"><div style="font-weight:700;margin-bottom:4px">☁️ GitHub</div>'
+    +     syncCountTx(rdata) + (syncCountTx(rdata)===1?' transação':' transações') + '<br>Salvo em: ' + syncFmtDate(remote.backup && remote.backup.savedAt) + '</div>'
+    + '</div>'
+    + '<button class="btn btn-primary" style="width:100%;margin-bottom:8px" id="sync-keep-local">📱 Manter os deste aparelho (substitui o GitHub)</button>'
+    + '<button class="btn btn-ghost" style="width:100%;margin-bottom:8px" id="sync-use-remote">☁️ Usar os do GitHub (substitui este aparelho)</button>'
+    + '<button class="btn btn-ghost" style="width:100%" id="sync-later">Decidir depois</button>'
+    + '<div style="font-size:11px;color:var(--text-muted);margin-top:10px">Ao escolher, a versão que for substituída fica guardada: a do GitHub no histórico de commits, a deste aparelho numa cópia de segurança interna.</div>'
+    + '</div>';
+  document.body.appendChild(ov);
+  function close() { ov.remove(); SYNC_AUTO.waiting = false; SYNC_AUTO.busy = false; }
+  document.getElementById('sync-keep-local').onclick = function() {
+    close(); SYNC_AUTO.busy = true;
+    syncPush(remote.sha, local, token)
+      .then(function() { setSyncStatus('✅ Em dia · ' + new Date().toLocaleTimeString('pt-BR')); notify('☁️ Dados deste aparelho enviados ao GitHub.'); })
+      .catch(function(e) { setSyncStatus('⚠️ Não consegui enviar: ' + e.message, true); })
+      .then(function() { SYNC_AUTO.busy = false; });
+  };
+  document.getElementById('sync-use-remote').onclick = function() {
+    close(); SYNC_AUTO.busy = true;
+    syncApplyRemote(remote, local, 'escolha');
+    SYNC_AUTO.busy = false;
+  };
+  document.getElementById('sync-later').onclick = function() {
+    close(); SYNC_AUTO.paused = true;
+    setSyncStatus('⏸️ Sync automático pausado até você recarregar o app (dados diferentes).', true);
+  };
+}
+
+// Verifica o GitHub e decide: nada a fazer / enviar / receber / perguntar.
+function autoSyncCheck(reason) {
+  var token = getGithubToken();
+  if (!token || SYNC_AUTO.busy || SYNC_AUTO.waiting || SYNC_AUTO.paused) return Promise.resolve();
+  SYNC_AUTO.busy = true;
+  SYNC_AUTO.again = false;
+  setSyncStatus('🔄 Sincronizando...');
+  var retryAfter = false;
+  return fetchRemoteBackup(token).then(function(remote) {
+    var local = syncReadLocal();
+    var lh = syncHash(local);
+    var baseSha  = localStorage.getItem('fp_sync_base_sha');
+    var baseHash = localStorage.getItem('fp_sync_base_hash');
+
+    if (!remote.exists) {                       // GitHub ainda sem dados
+      if (syncIsLocalEmpty()) { setSyncStatus('✅ Nada para sincronizar ainda.'); return; }
+      return syncPush(null, local, token).then(okStatus);
+    }
+    var rdata = (remote.backup && remote.backup.data) || {};
+    if (syncHash(rdata) === lh) {               // já são idênticos
+      setSyncBase(remote.sha, lh); okStatus(); return;
+    }
+    var remoteChanged = remote.sha !== baseSha;
+    var localDirty    = lh !== baseHash;
+    if (syncIsLocalEmpty())      return syncApplyRemote(remote, local, reason);   // aparelho novo
+    if (!remoteChanged) {
+      if (localDirty) return syncPush(remote.sha, local, token).then(okStatus);   // só eu mudei
+      okStatus(); return;                                                         // ninguém mudou
+    }
+    if (!localDirty) return syncApplyRemote(remote, local, reason);               // só o GitHub mudou
+    return syncAskConflict(remote, local, token);                                 // os dois mudaram
+  }).catch(function(e) {
+    if (e && e.conflict && SYNC_AUTO.retries < 2) { SYNC_AUTO.retries++; retryAfter = true; return; }
+    if (e && e.auth) { setSyncStatus('⚠️ Token recusado pelo GitHub. Gere um novo e salve em "Trocar token".', true); return; }
+    var offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+    setSyncStatus(offline ? '📴 Sem internet — sincroniza quando voltar.' : '⚠️ Falha ao sincronizar (' + (e && e.message ? e.message : 'erro') + '). Tento de novo depois.', true);
+  }).then(function() {
+    SYNC_AUTO.lastCheck = Date.now();
+    if (!SYNC_AUTO.waiting) SYNC_AUTO.busy = false;
+    if (retryAfter) return autoSyncCheck(reason);
+    if (SYNC_AUTO.again) { SYNC_AUTO.again = false; scheduleAutoPush(); }
+  });
+  function okStatus() { setSyncStatus('✅ Em dia · ' + new Date().toLocaleTimeString('pt-BR')); }
+}
+
+function scheduleAutoPush() {
+  if (!SYNC_AUTO.ready || SYNC_AUTO.paused || !getGithubToken()) return;
+  clearTimeout(SYNC_AUTO.timer);
+  SYNC_AUTO.timer = setTimeout(function() { autoSyncCheck('salvou'); }, 4000);
+}
+
+// Chamado pelo saveKey a cada gravação.
+function onDataSaved(fullKey) {
+  if (STORAGE_KEYS.indexOf(fullKey) === -1) return;
+  localStorage.setItem('fp_sync_local_changed_at', new Date().toISOString());
+  if (SYNC_AUTO.busy) { SYNC_AUTO.again = true; return; }
+  scheduleAutoPush();
+}
+
+function autoSyncStart() {
+  if (!getGithubToken()) { setSyncStatus('🔴 Sincronização automática desligada — falta o token neste aparelho.'); return; }
+  SYNC_AUTO.ready = true;
+  autoSyncCheck('abrir');
+}
+
+document.addEventListener('visibilitychange', function() {
+  if (!SYNC_AUTO.ready) return;
+  if (document.visibilityState === 'hidden') {
+    // Saindo do app: não deixa um envio pendente esperando.
+    if (SYNC_AUTO.timer) { clearTimeout(SYNC_AUTO.timer); SYNC_AUTO.timer = null; autoSyncCheck('saindo'); }
+  } else if (Date.now() - SYNC_AUTO.lastCheck > 20000) {
+    autoSyncCheck('volta');
+  }
+});
+window.addEventListener('online', function() { if (SYNC_AUTO.ready) autoSyncCheck('online'); });
+// ==AUTOSYNC-END==
+
 // ══════════════════════════════════════════════════════════════
 // SISTEMA DE AJUDA (botão ?)
 // ══════════════════════════════════════════════════════════════
@@ -4929,7 +5205,15 @@ function renderDashboard() {
   });
   var recorrTotal  = recorrCharges.reduce(function(s,c){ return s + c.installmentVal; }, 0);
   var installTotal = installCharges.reduce(function(s,c){ return s + c.installmentVal; }, 0);
-  var debtMo        = recorrTotal + installTotal;
+  // Terreno: parcela fixa que se repete todo mês enquanto houver parcelas.
+  // Aparece no mês inteiro (paga ou não). Meses passados só contam se foram
+  // pagos pelo "Marcar como paga" (paidMonths).
+  var terD      = loadTerreno();
+  var terMk     = monthKey(currentYear, currentMonth);
+  var terRealMk = monthKey(new Date().getFullYear(), new Date().getMonth());
+  var terPaidMk = (terD.paidMonths || []).indexOf(terMk) !== -1;
+  var terTotal  = (terPaidMk || (terMk >= terRealMk && terD.paid < terD.total)) ? (terD.installment || 0) : 0;
+  var debtMo        = recorrTotal + installTotal + terTotal;
 
   var balEl = document.getElementById('d-balance');
   balEl.textContent = fmt(balance);
@@ -4939,10 +5223,11 @@ function renderDashboard() {
   document.getElementById('d-debt').textContent      = fmt(debtMo);
   document.getElementById('d-income-n').textContent  = txs.filter(function(t){return t.type==='income';}).length + ' lançamentos';
   document.getElementById('d-expense-n').textContent = txs.filter(function(t){return t.type==='expense';}).length + ' lançamentos';
-  var debtCount = recorrCharges.length + installCharges.length;
+  var debtCount = recorrCharges.length + installCharges.length + (terTotal > 0 ? 1 : 0);
   document.getElementById('d-debt-n').textContent    = debtCount + ' parcela' + (debtCount !== 1 ? 's' : '') + ' ativa' + (debtCount !== 1 ? 's' : '');
   var elDebtRecorr = document.getElementById('d-debt-recorr'); if (elDebtRecorr) elDebtRecorr.textContent = fmt(recorrTotal);
   var elDebtParc   = document.getElementById('d-debt-parc');   if (elDebtParc)   elDebtParc.textContent   = fmt(installTotal);
+  var elDebtTer    = document.getElementById('d-debt-terreno'); if (elDebtTer)   elDebtTer.textContent    = fmt(terTotal);
 
   renderDashDollarCard();
   renderEstimativa();
@@ -8508,7 +8793,10 @@ var STORAGE_KEYS = [
   'fp_extra_entries','fp_car_purchases','fp_invest_boxes',
   'fp_invest_aportes','fp_atelie_sales','fp_atelie_costs','fp_atelie_adiant',
   'fp_subscriptions',
-  'fp_nfce_api_url','fp_nfce_product_map'
+  'fp_nfce_api_url','fp_nfce_product_map',
+  // Estas 6 eram salvas pelo app mas nunca entravam no backup nem no sync:
+  'fp_budget_closed_months','fp_budget_closures','fp_budget_transfers',
+  'fp_invest_saldos','fp_ter_meta_anual','fp_cdi_atual'
 ];
 
 function exportData() {
@@ -9437,6 +9725,9 @@ function confirmNfceImport() {
   // vez por abertura do app, depois de tudo já estar carregado/migrado.
   try { runAutoDebitSubscriptions(); } catch(e) { console.error('runAutoDebitSubscriptions falhou:', e); }
   try { queueVarValueReminders(); } catch(e) { console.error('queueVarValueReminders falhou:', e); }
+
+  // Sync automático com o GitHub: roda por último, com tudo já carregado.
+  try { autoSyncStart(); } catch(e) { console.error('autoSyncStart falhou:', e); }
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./service-worker.js')
