@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:40:21.421Z",
+  "savedAt": "2026-12-28T14:40:30.004Z",
   "data": {
     "fp_cats": [
       {
@@ -1001,6 +1001,19 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798468816939,
+        "realDate": "2026-12-15"
+      },
+      {
+        "id": 1798468825541,
+        "type": "expense",
+        "amount": 10.2,
+        "cat": "Transporte",
+        "subcat": "",
+        "desc": "99 (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798468825540,
         "realDate": "2026-12-15"
       },
       {
@@ -5626,6 +5639,17 @@
         "total": 124.12,
         "parcelas": 1,
         "installmentVal": 124.12
+      },
+      {
+        "id": 1798468825540,
+        "card": "inter",
+        "date": "2026-12-15",
+        "desc": "99",
+        "cat": "Transporte",
+        "subcat": "",
+        "total": 10.2,
+        "parcelas": 1,
+        "installmentVal": 10.2
       },
       {
         "id": 1794567634998,
