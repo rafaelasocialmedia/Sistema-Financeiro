@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-26T13:22:33.868Z",
+  "savedAt": "2026-12-28T14:31:32.491Z",
   "data": {
     "fp_cats": [
       {
@@ -742,6 +742,19 @@
         "card": "inter",
         "purchaseId": 1798291283980,
         "realDate": "2027-01-10"
+      },
+      {
+        "id": 1798468287891,
+        "type": "expense",
+        "amount": 17.4,
+        "cat": "Transporte",
+        "subcat": "",
+        "desc": "99 (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798468287890,
+        "realDate": "2026-12-27"
       },
       {
         "id": 1796404911466,
@@ -5137,6 +5150,17 @@
     ],
     "fp_car_purchases": [
       {
+        "id": 1798468287890,
+        "card": "inter",
+        "date": "2026-12-27",
+        "desc": "99",
+        "cat": "Transporte",
+        "subcat": "",
+        "total": 17.4,
+        "parcelas": 1,
+        "installmentVal": 17.4
+      },
+      {
         "id": 1798291243820,
         "card": "inter",
         "date": "2026-12-26",
@@ -8534,6 +8558,21 @@
         "cat": "Alimentação",
         "subcat": "Mercado"
       }
-    }
+    },
+    "fp_invest_saldos": [
+      {
+        "id": 1796406315492,
+        "boxId": "ib_id_1780860540856_9culq",
+        "date": "2026-12-04",
+        "valor": 1243.18
+      },
+      {
+        "id": 1796406793618,
+        "boxId": "ib3",
+        "date": "2026-12-04",
+        "valor": 9961.8
+      }
+    ],
+    "fp_cdi_atual": "13.65"
   }
 }
