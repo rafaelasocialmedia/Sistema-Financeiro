@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:52:22.726Z",
+  "savedAt": "2026-12-28T14:52:35.531Z",
   "data": {
     "fp_cats": [
       {
@@ -1329,6 +1329,19 @@
         "realDate": "2026-12-07"
       },
       {
+        "id": 1798469353675,
+        "type": "expense",
+        "amount": 40.7,
+        "cat": "Espiritualidade",
+        "subcat": "Artigos religiosos",
+        "desc": "ubira (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798469353674,
+        "realDate": "2026-12-05"
+      },
+      {
         "id": 1796404911466,
         "type": "expense",
         "amount": 118.36,
@@ -1843,19 +1856,6 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1796496520171,
-        "realDate": "2026-12-05"
-      },
-      {
-        "id": 1798469353675,
-        "type": "expense",
-        "amount": 40.7,
-        "cat": "Espiritualidade",
-        "subcat": "Artigos religiosos",
-        "desc": "ubira (🏦 Inter)",
-        "date": "2026-12-10",
-        "source": "cartao",
-        "card": "inter",
-        "purchaseId": 1798469353674,
         "realDate": "2026-12-05"
       },
       {
@@ -9642,6 +9642,12 @@
         "valor": 9961.8
       }
     ],
+    "fp_ter_meta_anual": {
+      "2026": {
+        "normais": 12,
+        "antecip": 12
+      }
+    },
     "fp_cdi_atual": "13.65"
   }
 }
