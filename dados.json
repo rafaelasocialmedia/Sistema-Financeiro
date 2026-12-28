@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T14:47:20.575Z",
+  "savedAt": "2026-12-28T14:48:24.233Z",
   "data": {
     "fp_cats": [
       {
@@ -1222,6 +1222,19 @@
         "source": "cartao",
         "card": "inter",
         "purchaseId": 1798469235945,
+        "realDate": "2026-12-10"
+      },
+      {
+        "id": 1798469299619,
+        "type": "expense",
+        "amount": 17.98,
+        "cat": "Moradia",
+        "subcat": "Reforma Hidaulica",
+        "desc": "ferramentas (🏦 Inter)",
+        "date": "2027-01-10",
+        "source": "cartao",
+        "card": "inter",
+        "purchaseId": 1798469299618,
         "realDate": "2026-12-10"
       },
       {
@@ -6034,6 +6047,17 @@
         "total": 21.15,
         "parcelas": 1,
         "installmentVal": 21.15
+      },
+      {
+        "id": 1798469299618,
+        "card": "inter",
+        "date": "2026-12-10",
+        "desc": "ferramentas",
+        "cat": "Moradia",
+        "subcat": "Reforma Hidaulica",
+        "total": 17.98,
+        "parcelas": 1,
+        "installmentVal": 17.98
       },
       {
         "id": 1794567634998,
