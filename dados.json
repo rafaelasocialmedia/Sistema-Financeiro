@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-28T16:15:39.273Z",
+  "savedAt": "2026-12-29T11:35:36.315Z",
   "data": {
     "fp_cats": [
       {
@@ -270,7 +270,36 @@
         "emoji": "🧵",
         "type": "both",
         "isDefault": false,
-        "subcategories": []
+        "subcategories": [
+          {
+            "id": "atl_Tecido",
+            "name": "Tecido"
+          },
+          {
+            "id": "atl_Linha",
+            "name": "Linha"
+          },
+          {
+            "id": "atl_Aviamentos",
+            "name": "Aviamentos"
+          },
+          {
+            "id": "atl_Embalagem",
+            "name": "Embalagem"
+          },
+          {
+            "id": "atl_Ferramentas",
+            "name": "Ferramentas"
+          },
+          {
+            "id": "atl_Frete",
+            "name": "Frete"
+          },
+          {
+            "id": "atl_Outros",
+            "name": "Outros"
+          }
+        ]
       },
       {
         "id": "dc15",
