@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-29T11:35:36.315Z",
+  "savedAt": "2026-12-29T17:43:28.938Z",
   "data": {
     "fp_cats": [
       {
@@ -681,6 +681,19 @@
         "card": "inter",
         "purchaseId": 1798468541623,
         "realDate": "2027-02-10"
+      },
+      {
+        "id": 1798474556308,
+        "type": "expense",
+        "amount": 237.27000000000004,
+        "cat": "Saúde",
+        "subcat": "Remedio",
+        "desc": "REDE SAUDE IMP E COM MED LTDA (🟡 Banco do Brasil)",
+        "date": "2027-02-06",
+        "source": "cartao",
+        "card": "bb",
+        "purchaseId": 1798474556307,
+        "realDate": "2026-12-28"
       },
       {
         "id": 1786474449952,
@@ -5737,6 +5750,17 @@
       }
     ],
     "fp_car_purchases": [
+      {
+        "id": 1798474556307,
+        "card": "bb",
+        "date": "2026-12-28",
+        "desc": "REDE SAUDE IMP E COM MED LTDA",
+        "cat": "Saúde",
+        "subcat": "Remedio",
+        "total": 237.27000000000004,
+        "parcelas": 1,
+        "installmentVal": 237.27000000000004
+      },
       {
         "id": 1798468287890,
         "card": "inter",
