@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "savedAt": "2026-12-29T17:43:32.122Z",
+  "savedAt": "2027-01-02T12:40:07.789Z",
   "data": {
     "fp_cats": [
       {
@@ -9075,16 +9075,6 @@
         "rate": 0
       },
       {
-        "id": "ib_id_1783089690987_x68ue",
-        "name": "Impressora 3d",
-        "emoji": "💻",
-        "color": "red",
-        "goal": 6000,
-        "notes": "",
-        "monthly": 600,
-        "rate": 0
-      },
-      {
         "id": "ib_id_1787347734374_dq3mi",
         "name": "VIajem",
         "emoji": "✈",
@@ -9125,17 +9115,6 @@
         "tipo": "real"
       },
       {
-        "id": 1794567814850,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 500,
-        "date": "2026-11-13",
-        "rate": 13.75,
-        "institution": "",
-        "origin": "extra_marido",
-        "notes": "",
-        "tipo": "real"
-      },
-      {
         "id": 1793734593960,
         "boxId": "ib_id_1780860540856_9culq",
         "val": 549,
@@ -9143,17 +9122,6 @@
         "rate": 14,
         "institution": "",
         "origin": "salario_marido",
-        "notes": "",
-        "tipo": "real"
-      },
-      {
-        "id": 1789844098445,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 500,
-        "date": "2026-09-19",
-        "rate": 13.75,
-        "institution": "Nubank",
-        "origin": "extra_marido",
         "notes": "",
         "tipo": "real"
       },
@@ -9167,126 +9135,6 @@
         "origin": "salario_marido",
         "notes": "",
         "tipo": "real"
-      },
-      {
-        "id": 1786751642290,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 115,
-        "date": "2026-08-14",
-        "rate": 0,
-        "institution": "CDB",
-        "origin": "salario_dela",
-        "notes": "Retirada para pagar ia",
-        "tipo": "resgate"
-      },
-      {
-        "id": 1786493771431,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 150,
-        "date": "2026-08-11",
-        "rate": 14,
-        "institution": "",
-        "origin": "extra_marido",
-        "notes": "Computador, caixinha Nubank",
-        "tipo": "real"
-      },
-      {
-        "id": 1785758777113,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 500,
-        "date": "2026-08-03",
-        "rate": 13.75,
-        "institution": "Caixinha nubank",
-        "origin": "extra_marido",
-        "notes": "",
-        "tipo": "real"
-      },
-      {
-        "id": 1785758863939,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 750,
-        "date": "2026-08-03",
-        "rate": 0,
-        "institution": "",
-        "origin": "extra_marido",
-        "notes": "",
-        "tipo": "real"
-      },
-      {
-        "id": 1785346102396,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 106.7,
-        "date": "2026-07-29",
-        "rate": 0,
-        "institution": "",
-        "origin": "salario_dela",
-        "notes": "",
-        "tipo": "resgate"
-      },
-      {
-        "id": 1785346139950,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 8.07,
-        "date": "2026-07-29",
-        "rate": 0,
-        "institution": "",
-        "origin": "salario_dela",
-        "notes": "",
-        "tipo": "rendimento"
-      },
-      {
-        "id": 1784283822836,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 3.87,
-        "date": "2026-07-17",
-        "rate": 0,
-        "institution": "100%",
-        "origin": "salario_dela",
-        "notes": "",
-        "tipo": "rendimento"
-      },
-      {
-        "id": 1784043496281,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 2.71,
-        "date": "2026-07-14",
-        "rate": 0,
-        "institution": "",
-        "origin": "extra_marido",
-        "notes": "",
-        "tipo": "rendimento"
-      },
-      {
-        "id": 1783509167546,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 500,
-        "date": "2026-07-08",
-        "rate": 14.75,
-        "institution": "Nubank caixinha",
-        "origin": "extra_marido",
-        "notes": "",
-        "tipo": "real"
-      },
-      {
-        "id": 1783510927390,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 2.45,
-        "date": "2026-07-08",
-        "rate": 14.75,
-        "institution": "Caixinha",
-        "origin": "extra_marido",
-        "notes": "",
-        "tipo": "real"
-      },
-      {
-        "id": 1783089745886,
-        "boxId": "ib_id_1783089690987_x68ue",
-        "val": 234.89,
-        "date": "2026-07-03",
-        "rate": 14.75,
-        "institution": "Caixinha nubank",
-        "origin": "salario_marido",
-        "notes": ""
       }
     ],
     "fp_atelie_costs": [
